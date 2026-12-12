@@ -1,7 +1,10 @@
 const { PrismaClient } = require("@prisma/client")
+const { PrismaBetterSqlite3 } = require("@prisma/adapter-better-sqlite3")
 const bcrypt = require("bcryptjs")
 
-const prisma = new PrismaClient()
+// Local development seed only (SQLite file). Do not run against production.
+const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL || "file:./dev.db" })
+const prisma = new PrismaClient({ adapter })
 
 async function main() {
   const email = process.env.ADMIN_EMAIL || "admin@christbrand.co.zw"
@@ -51,7 +54,6 @@ async function main() {
         church: "Victory Bible Church",
       },
     ],
-    skipDuplicates: true,
   })
 }
 

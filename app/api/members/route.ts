@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
-import { createMemberApplication, listMembers } from "@/lib/members"
+import { createMemberApplication } from "@/lib/members"
 
 const membershipSchema = z.object({
   firstName: z.string().trim().min(1),
@@ -12,10 +12,6 @@ const membershipSchema = z.object({
   city: z.string().trim().min(1),
   church: z.string().trim().optional(),
 })
-
-export async function GET() {
-  return NextResponse.json({ members: await listMembers() })
-}
 
 export async function POST(request: Request) {
   const body = await request.json().catch(() => null)

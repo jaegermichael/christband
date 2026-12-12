@@ -1,63 +1,59 @@
 import bcrypt from "bcryptjs"
-import { readJson, writeJson } from "@/lib/file-store"
-
-export type AdminUser = {
-  id: string
-  name: string
-  email: string
-  passwordHash: string
-  role: "OWNER" | "ADMIN" | "MODERATOR"
-  active: boolean
-  lastLoginAt?: string
-  createdAt: string
-  updatedAt: string
-}
-
-const adminUsersFile = "admin-users.json"
+import { prisma } from "@/lib/db"
 
 function defaultAdminEmail() {
-  return process.env.ADMIN_EMAIL || "admin@christbrand.co.zw"
+  return (process.env.ADMIN_EMAIL || "admin@christbrand.co.zw").toLowerCase()
 }
 
 function defaultAdminPassword() {
   return process.env.ADMIN_PASSWORD || ""
 }
 
-export async function listAdminUsers() {
-  const users = await readJson<AdminUser[]>(adminUsersFile, [])
+// Make sure the owner account from ADMIN_EMAIL / ADMIN_PASSWORD exists in the database.
+// The password hash is refreshed whenever ADMIN_PASSWORD changes, so rotating the
+// Vercel environment variable rotates the login.
+async function ensureDefaultAdmin() {
+  const password = defaultAdminPassword()
+  if (!password) return
+
   const email = defaultAdminEmail()
+  const existing = await prisma.adminUser.findUnique({ where: { email } })
 
-  if (users.length > 0 || !defaultAdminPassword()) return users
-
-  const now = new Date().toISOString()
-  const defaultUser: AdminUser = {
-    id: crypto.randomUUID(),
-    name: "ChristBand Admin",
-    email,
-    passwordHash: await bcrypt.hash(defaultAdminPassword(), 12),
-    role: "OWNER",
-    active: true,
-    createdAt: now,
-    updatedAt: now,
+  if (!existing) {
+    await prisma.adminUser.create({
+      data: {
+        name: "ChristBand Admin",
+        email,
+        passwordHash: await bcrypt.hash(password, 12),
+        role: "OWNER",
+        active: true,
+      },
+    })
+    return
   }
 
-  await writeJson(adminUsersFile, [defaultUser])
-  return [defaultUser]
+  if (!(await bcrypt.compare(password, existing.passwordHash))) {
+    await prisma.adminUser.update({
+      where: { id: existing.id },
+      data: { passwordHash: await bcrypt.hash(password, 12) },
+    })
+  }
 }
 
 export async function verifyAdminUser(email: string, password: string) {
-  const users = await listAdminUsers()
-  const user = users.find((item) => item.email.toLowerCase() === email.toLowerCase() && item.active)
-  if (!user) return null
+  const normalizedEmail = email.trim().toLowerCase()
+  if (normalizedEmail === defaultAdminEmail()) {
+    await ensureDefaultAdmin()
+  }
+
+  const user = await prisma.adminUser.findUnique({ where: { email: normalizedEmail } })
+  if (!user || !user.active) return null
 
   const valid = await bcrypt.compare(password, user.passwordHash)
   if (!valid) return null
 
-  const updatedUser = { ...user, lastLoginAt: new Date().toISOString(), updatedAt: new Date().toISOString() }
-  await writeJson(
-    adminUsersFile,
-    users.map((item) => (item.id === user.id ? updatedUser : item))
-  )
-
-  return updatedUser
+  return prisma.adminUser.update({
+    where: { id: user.id },
+    data: { lastLoginAt: new Date() },
+  })
 }

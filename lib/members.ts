@@ -87,9 +87,12 @@ export async function createMemberApplication(input: {
 }
 
 export async function updateMemberStatus(id: string, status: MemberStatus) {
+  const existing = await prisma.memberApplication.findUnique({ where: { id } })
+  if (!existing) return null
+
   const updated = await prisma.memberApplication.update({
     where: { id },
-    data: { status: statusMap[status] },
+    data: { status: statusMap[status], reviewedAt: new Date() },
   })
 
   return normalizeMember(updated)

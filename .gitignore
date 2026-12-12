@@ -18,3 +18,7 @@ tsconfig.tsbuildinfo
 # Local agent config
 .agents/
 .claude/
+
+# Local SQLite / libSQL databases
+*.db
+*.db-journal

@@ -57,9 +57,10 @@ export default function AdminMembersPage() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    fetch("/api/members")
+    fetch("/api/admin/members")
       .then((response) => response.json())
-      .then((data: { members: Member[] }) => setMembers(data.members))
+      .then((data: { members?: Member[] }) => setMembers(data.members ?? []))
+      .catch(() => setMembers([]))
       .finally(() => setLoading(false))
   }, [])
 

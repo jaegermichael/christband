@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { trackEvent } from "@/lib/meta-pixel"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
@@ -38,16 +39,17 @@ export default function MembershipPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(formData),
-    })
+    }).catch(() => null)
 
     setSubmitting(false)
 
-    if (!response.ok) {
-      const data = (await response.json().catch(() => null)) as { error?: string } | null
+    if (!response || !response.ok) {
+      const data = response ? ((await response.json().catch(() => null)) as { error?: string } | null) : null
       setError(data?.error || "Unable to submit your registration. Please try again.")
       return
     }
 
+    trackEvent("CompleteRegistration", { content_name: formData.memberType || "Membership" })
     setStep(3)
   }
 
@@ -171,7 +173,7 @@ export default function MembershipPage() {
                 </div>
                 <h2 className="font-serif text-2xl font-bold text-[#2F0B20]">Welcome to ChristBand!</h2>
                 <p className="mx-auto mt-3 max-w-md text-[#7A5A6D] leading-relaxed">
-                  Your registration is complete. You are now part of the Body of Christ networking family in Zimbabwe. Check your email for confirmation and next steps.
+                  Thank you, your registration has been received. Our team will review it and contact you by phone or email with next steps.
                 </p>
                 <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
                   <a href="/subscriptions" className="rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-[#FFFDF7] transition-all hover:brightness-110">

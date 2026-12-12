@@ -14,12 +14,14 @@ import {
   Menu,
   X,
   Cross,
+  HandHeart,
 } from "lucide-react"
 import { useState } from "react"
 
 const navItems = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Members", href: "/admin/members", icon: Users, pending: 12 },
+  { label: "Prayer", href: "/admin/prayer", icon: HandHeart },
   { label: "Churches", href: "/admin/churches", icon: Church, pending: 5 },
   { label: "Pastors", href: "/admin/pastors", icon: UserCheck, pending: 8 },
   { label: "Adverts", href: "/admin/adverts", icon: Megaphone, pending: 6 },
