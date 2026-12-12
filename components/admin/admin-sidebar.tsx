@@ -25,7 +25,7 @@ const navItems = [
   { label: "Churches", href: "/admin/churches", icon: Church, pending: 5 },
   { label: "Pastors", href: "/admin/pastors", icon: UserCheck, pending: 8 },
   { label: "Adverts", href: "/admin/adverts", icon: Megaphone, pending: 6 },
-  { label: "Payments", href: "/admin/payments", icon: CreditCard, pending: 4 },
+  { label: "Payments", href: "/admin/payments", icon: CreditCard },
 ]
 
 export function AdminSidebar() {

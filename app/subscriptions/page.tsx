@@ -3,10 +3,12 @@ import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
 import { Check, Star, Crown, Zap, Shield, Smartphone } from "lucide-react"
 import Link from "next/link"
+import { PLANS, formatUsd } from "@/lib/plans"
 
 const plans = [
   {
     name: "Free",
+    href: "/membership",
     price: "$0",
     period: "forever",
     description: "Get started with basic access to the ChristBand community.",
@@ -27,7 +29,8 @@ const plans = [
   },
   {
     name: "Standard",
-    price: "$5",
+    href: "/checkout?plan=standard",
+    price: formatUsd(PLANS.standard.amountUsd),
     period: "per month",
     description: "Perfect for active members who want full community access.",
     icon: Crown,
@@ -48,7 +51,8 @@ const plans = [
   },
   {
     name: "Premium",
-    price: "$15",
+    href: "/checkout?plan=premium",
+    price: formatUsd(PLANS.premium.amountUsd),
     period: "per month",
     description: "For churches, pastors, and businesses wanting maximum visibility.",
     icon: Zap,
@@ -71,9 +75,9 @@ const plans = [
 ]
 
 const paymentMethods = [
-  { name: "Paynow", description: "Pay securely with Paynow Zimbabwe" },
-  { name: "EcoCash", description: "Mobile money via EcoCash" },
-  { name: "ZiG", description: "Pay in Zimbabwe Gold (ZiG) currency" },
+  { name: "EcoCash", description: "Approve the payment on your phone" },
+  { name: "OneMoney", description: "Approve the payment on your phone" },
+  { name: "Paynow", description: "Card and other options on Paynow's secure page" },
 ]
 
 export default function SubscriptionsPage() {
@@ -127,7 +131,7 @@ export default function SubscriptionsPage() {
                     ))}
                   </ul>
                   <Link
-                    href="/membership"
+                    href={plan.href}
                     className={`block w-full rounded-xl px-4 py-3 text-center text-sm font-semibold transition-all ${plan.ctaStyle}`}
                   >
                     {plan.cta}
@@ -147,7 +151,7 @@ export default function SubscriptionsPage() {
             </div>
             <h2 className="mt-4 font-serif text-3xl font-bold text-[#2F0B20]">Zimbabwe Payment Methods</h2>
             <p className="mx-auto mt-3 max-w-lg text-[#7A5A6D] leading-relaxed">
-              We accept local Zimbabwean payment methods for your convenience. Pay in USD or ZiG.
+              Payments are processed securely by Paynow Zimbabwe, in US dollars.
             </p>
 
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -174,7 +178,7 @@ export default function SubscriptionsPage() {
             {[
               {
                 q: "Can I upgrade or downgrade my plan anytime?",
-                a: "Yes, you can change your subscription plan at any time. Changes take effect at the start of your next billing cycle.",
+                a: "Yes. Each payment covers one month, and nothing renews automatically. To change plan, simply choose the new plan when you next pay.",
               },
               {
                 q: "Is the Free plan really free forever?",
@@ -182,11 +186,11 @@ export default function SubscriptionsPage() {
               },
               {
                 q: "How do I pay with EcoCash or Paynow?",
-                a: "After selecting your plan, you will be redirected to our secure payment portal where you can choose EcoCash, Paynow, or ZiG as your payment method.",
+                a: "Choose your plan, enter your details and pick EcoCash, OneMoney or Paynow. For EcoCash and OneMoney you approve the payment on your phone; for Paynow you are taken to Paynow's secure page to pay by card or another option.",
               },
               {
                 q: "Can I pay in ZiG currency?",
-                a: "Yes, we accept Zimbabwe Gold (ZiG) payments. The equivalent amount will be calculated at the current exchange rate.",
+                a: "Online payments are currently in US dollars. To ask about paying in ZiG, contact ChristBand on WhatsApp.",
               },
             ].map((faq) => (
               <div

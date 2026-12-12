@@ -1,0 +1,145 @@
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import Link from "next/link"
+import { CheckCircle2, Loader2, XCircle, Smartphone } from "lucide-react"
+import { trackEvent } from "@/lib/meta-pixel"
+
+type Status = "pending" | "paid" | "failed" | "refunded" | "notfound" | "error"
+
+type PaymentInfo = {
+  reference: string
+  status: Exclude<Status, "notfound" | "error">
+  amount: string
+  plan?: string
+  description?: string
+}
+
+const POLL_INTERVAL_MS = 4000
+const MAX_WAIT_MS = 5 * 60 * 1000
+
+export function PaymentStatusCard({ reference, instructions }: { reference: string; instructions?: string }) {
+  const [status, setStatus] = useState<Status>(reference ? "pending" : "notfound")
+  const [info, setInfo] = useState<PaymentInfo | null>(null)
+  const [timedOut, setTimedOut] = useState(false)
+  const tracked = useRef(false)
+
+  useEffect(() => {
+    if (!reference) return
+    let cancelled = false
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const started = Date.now()
+
+    const check = async () => {
+      const response = await fetch(`/api/payments/${encodeURIComponent(reference)}`, { cache: "no-store" }).catch(() => null)
+      if (cancelled) return
+
+      if (!response) {
+        setStatus("error")
+      } else if (response.status === 404) {
+        setStatus("notfound")
+        return
+      } else if (response.ok) {
+        const data = (await response.json()) as PaymentInfo
+        if (cancelled) return
+        setInfo(data)
+        setStatus(data.status)
+        if (data.status !== "pending") return
+      }
+
+      if (Date.now() - started > MAX_WAIT_MS) {
+        setTimedOut(true)
+        return
+      }
+      timer = setTimeout(check, POLL_INTERVAL_MS)
+    }
+
+    check()
+    return () => {
+      cancelled = true
+      if (timer) clearTimeout(timer)
+    }
+  }, [reference])
+
+  useEffect(() => {
+    if (status === "paid" && info && !tracked.current) {
+      tracked.current = true
+      trackEvent("Purchase", { value: Number(info.amount), currency: "USD", content_name: info.description })
+    }
+  }, [status, info])
+
+  const card = "rounded-2xl border border-[#E8E0D0] bg-white p-8 text-center shadow-sm"
+
+  if (status === "paid") {
+    return (
+      <div className={card} role="status">
+        <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" aria-hidden="true" />
+        <h2 className="mt-4 font-serif text-2xl font-bold text-[#2F0B20]">Payment received</h2>
+        <p className="mt-3 text-[#7A5A6D]">
+          Thank you. Your payment of ${info?.amount} for {info?.description ?? "your subscription"} was successful.
+          The ChristBand team will activate your plan and contact you.
+        </p>
+        <p className="mt-2 text-xs text-[#7A5A6D]">Reference: {reference}</p>
+        <Link href="/" className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-white">
+          Back to Home
+        </Link>
+      </div>
+    )
+  }
+
+  if (status === "failed" || status === "refunded") {
+    return (
+      <div className={card} role="alert">
+        <XCircle className="mx-auto h-14 w-14 text-red-600" aria-hidden="true" />
+        <h2 className="mt-4 font-serif text-2xl font-bold text-[#2F0B20]">
+          {status === "refunded" ? "Payment refunded" : "Payment not completed"}
+        </h2>
+        <p className="mt-3 text-[#7A5A6D]">
+          {status === "refunded"
+            ? "This payment was refunded by Paynow."
+            : "The payment was cancelled or didn't go through. No money was taken for this attempt."}
+        </p>
+        <Link
+          href={info?.plan ? `/checkout?plan=${info.plan}` : "/subscriptions"}
+          className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-white"
+        >
+          Try again
+        </Link>
+      </div>
+    )
+  }
+
+  if (status === "notfound") {
+    return (
+      <div className={card}>
+        <h2 className="font-serif text-2xl font-bold text-[#2F0B20]">Payment not found</h2>
+        <p className="mt-3 text-[#7A5A6D]">We couldn't find this payment. If money was taken, contact ChristBand on WhatsApp with your Paynow receipt.</p>
+        <Link href="/subscriptions" className="mt-6 inline-block text-sm font-semibold text-[#551839] underline-offset-4 hover:underline">
+          View subscription plans
+        </Link>
+      </div>
+    )
+  }
+
+  return (
+    <div className={card} role="status" aria-live="polite">
+      {instructions ? (
+        <Smartphone className="mx-auto h-14 w-14 text-[#551839]" aria-hidden="true" />
+      ) : (
+        <Loader2 className="mx-auto h-14 w-14 animate-spin text-[#551839] motion-reduce:animate-none" aria-hidden="true" />
+      )}
+      <h2 className="mt-4 font-serif text-2xl font-bold text-[#2F0B20]">
+        {instructions ? "Approve the payment on your phone" : "Confirming your payment..."}
+      </h2>
+      {instructions && <p className="mt-3 text-[#7A5A6D]">{instructions}</p>}
+      <p className="mt-3 text-sm text-[#7A5A6D]">
+        {timedOut
+          ? "This is taking longer than usual. If you approved the payment, it will be confirmed shortly; you can refresh this page to check again."
+          : status === "error"
+            ? "Having trouble reaching the server. We'll keep trying..."
+            : "This page updates automatically. Please don't close it."}
+      </p>
+      <p className="mt-2 text-xs text-[#7A5A6D]">Reference: {reference}</p>
+    </div>
+  )
+}

@@ -115,14 +115,25 @@ model Advert {
 }
 
 model Payment {
-  id            String        @id @default(cuid())
-  payerName     String
-  reference     String        @unique
-  amount        String
-  paymentMethod String
-  status        PaymentStatus @default(PENDING)
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id              String        @id @default(cuid())
+  payerName       String
+  reference       String        @unique
+  amount          String
+  paymentMethod   String
+  status          PaymentStatus @default(PENDING)
+  // Paynow checkout details (all optional so the schema change is additive)
+  email           String?
+  phone           String?
+  plan            String?
+  description     String?
+  paynowReference String?
+  pollUrl         String?
+  paynowStatus    String?
+  paidAt          DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status])
 }
 
 model Event {
