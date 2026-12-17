@@ -220,3 +220,34 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Animate only elements observed below the first viewport. */
+[data-reveal] {
+  transition: opacity 700ms ease, transform 700ms cubic-bezier(.2,.65,.3,1);
+}
+[data-reveal="waiting"] {
+  opacity: 0;
+  transform: translateY(24px);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  main a.group {
+    transition: transform 240ms ease, box-shadow 240ms ease, background-color 180ms ease;
+  }
+  main a.group:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(58,14,42,.09);
+  }
+  main a.group svg {
+    transition: transform 240ms ease;
+  }
+  main a.group:hover svg {
+    transform: translateY(-2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal="waiting"] { opacity: 1; transform: none; }
+}

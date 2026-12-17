@@ -31,3 +31,7 @@ Applied the Glorious-inspired palette, worship photo hero, white navigation and 
 ## 17 Dec 2026: Distinct site section artwork
 
 Added 15 optimized illustrations and unique in-site graphics for directory, events, advert, devotional, book and product cards. Checked 14 local routes and 16 distinct image URLs including the existing home hero. Production build and visual checks passed.
+
+## 17 Dec 2026: Hero carousel and site motion
+
+Three hero slides with crossfades, pause and manual controls, focus and hover pause, hidden-tab handling, reduced-motion support. Added route-aware scroll reveals and hover motion. Build passed, manual controls and CTA destinations checked; no overflow at 320/375/1440px and no console errors. Local preview on port 3017.

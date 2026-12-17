@@ -1,3 +1,4 @@
+import { SiteMotion } from "@/components/site-motion"
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { MetaPixel } from '@/components/meta-pixel'
@@ -45,6 +46,7 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+        <SiteMotion />
         <Analytics />
         <MetaPixel />
       </body>
