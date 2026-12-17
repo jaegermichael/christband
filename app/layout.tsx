@@ -23,8 +23,8 @@ const fraunces = Fraunces({
 })
 
 export const metadata: Metadata = {
-  title: 'ChristBand | Zimbabwe’s Christian Community',
-  description: 'ChristBand brings Zimbabwe’s churches, believers, pastors, ministries, and Christian businesses together on one platform.',
+  title: 'Christbrand | Zimbabwe’s Christian Community',
+  description: 'Christbrand brings Zimbabwe’s churches, believers, pastors, ministries, and Christian businesses together on one platform.',
 }
 
 export default function RootLayout({

@@ -81,7 +81,7 @@ export function CheckoutForm({
 
       {!paymentsEnabled ? (
         <div className="mt-6 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 p-4 text-sm text-[#2F0B20]" role="status">
-          Online payments are being switched on. To subscribe now, please contact ChristBand on{" "}
+          Online payments are being switched on. To subscribe now, please contact Christbrand on{" "}
           <a href="https://wa.me/263780396185" className="font-semibold text-[#551839] underline" target="_blank" rel="noreferrer">
             WhatsApp +263 78 039 6185
           </a>

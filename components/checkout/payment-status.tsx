@@ -77,7 +77,7 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
         <h2 className="mt-4 font-serif text-2xl font-bold text-[#2F0B20]">Payment received</h2>
         <p className="mt-3 text-[#7A5A6D]">
           Thank you. Your payment of ${info?.amount} for {info?.description ?? "your subscription"} was successful.
-          The ChristBand team will activate your plan and contact you.
+          The Christbrand team will activate your plan and contact you.
         </p>
         <p className="mt-2 text-xs text-[#7A5A6D]">Reference: {reference}</p>
         <Link href="/" className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-white">
@@ -113,7 +113,7 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
     return (
       <div className={card}>
         <h2 className="font-serif text-2xl font-bold text-[#2F0B20]">Payment not found</h2>
-        <p className="mt-3 text-[#7A5A6D]">We couldn't find this payment. If money was taken, contact ChristBand on WhatsApp with your Paynow receipt.</p>
+        <p className="mt-3 text-[#7A5A6D]">We couldn't find this payment. If money was taken, contact Christbrand on WhatsApp with your Paynow receipt.</p>
         <Link href="/subscriptions" className="mt-6 inline-block text-sm font-semibold text-[#551839] underline-offset-4 hover:underline">
           View subscription plans
         </Link>

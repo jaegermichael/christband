@@ -6,7 +6,7 @@ import { PaymentStatusCard } from "@/components/checkout/payment-status"
 export const dynamic = "force-dynamic"
 
 export const metadata = {
-  title: "Payment status | ChristBand",
+  title: "Payment status | Christbrand",
 }
 
 export default async function CheckoutCompletePage({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {

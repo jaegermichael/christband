@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   const config = getPaynowConfig()
   if (!config) {
     return NextResponse.json(
-      { error: "Online payments are not switched on yet. Please contact ChristBand on WhatsApp to subscribe." },
+      { error: "Online payments are not switched on yet. Please contact Christbrand on WhatsApp to subscribe." },
       { status: 503 }
     )
   }
@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
   const reference = newPaymentReference()
   const site = getSiteUrl(request)
-  const description = `ChristBand ${plan.name} subscription (1 month)`
+  const description = `Christbrand ${plan.name} subscription (1 month)`
 
   const payment = await prisma.payment.create({
     data: {

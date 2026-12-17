@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
+import { DirectoryArt } from "@/components/directory-art"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
@@ -40,6 +41,7 @@ export default function ChurchesPage() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <PageHeader
+          artwork="/images/sections/churches.webp"
           badge="Directory"
           title="Church Directory"
           description="Find a church home across Zimbabwe. Browse by denomination, province, or city to connect with a local congregation."
@@ -84,6 +86,9 @@ export default function ChurchesPage() {
             <div className="grid gap-5 md:grid-cols-2">
               {filtered.map((church) => (
                 <div key={church.name} className="group rounded-2xl border border-border bg-card/50 p-6 shadow-brand-sm transition-all hover:shadow-brand-lg hover:border-secondary/50">
+                  <div className="mb-4 h-28 overflow-hidden rounded-xl">
+                    <DirectoryArt kind="church" name={church.name} index={churches.indexOf(church)} />
+                  </div>
                   <div className="flex items-start justify-between">
                     <div>
                       <h3 className="font-serif text-lg font-bold text-foreground">{church.name}</h3>

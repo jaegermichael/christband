@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { BrandLogo } from "@/components/brand-logo"
 import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
@@ -13,7 +14,6 @@ import {
   LogOut,
   Menu,
   X,
-  Cross,
   HandHeart,
 } from "lucide-react"
 import { useState } from "react"
@@ -45,16 +45,9 @@ export function AdminSidebar() {
   const sidebar = (
     <div className="flex h-full flex-col bg-gradient-to-b from-[#2F0B20] to-[#3B1027]">
       {/* Branding */}
-      <div className="flex items-center gap-3 border-b border-[#FFFDF7]/10 px-5 py-5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#C49B2F] shadow-md">
-          <Cross className="h-5 w-5 text-[#2F0B20]" />
-        </div>
-        <div>
-          <h2 className="font-serif text-lg font-bold text-[#FFFDF7]">ChristBand</h2>
-          <p className="text-[10px] font-semibold uppercase tracking-widest text-[#D4AF37]">
-            Admin Panel
-          </p>
-        </div>
+      <div className="border-b border-[#FFFDF7]/10 px-5 py-5">
+        <div className="inline-flex rounded-md bg-white px-2 py-1.5"><BrandLogo className="w-40" /></div>
+        <p className="mt-2 text-[10px] font-semibold uppercase tracking-widest text-[#D4AF37]">Admin Panel</p>
       </div>
 
       {/* Navigation */}

@@ -17,7 +17,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row">
         <Link
           href="/"
-          className="flex items-center gap-2 rounded-xl bg-background px-6 py-3 font-semibold text-primary shadow-brand-lg transition-all hover:bg-secondary hover:text-background active:scale-[0.98]"
+          className="flex items-center gap-2 rounded-xl bg-background px-6 py-3 font-semibold text-primary shadow-brand-lg transition-all hover:bg-secondary hover:text-secondary-foreground active:scale-[0.98]"
         >
           <Home className="h-4 w-4" />
           Back to Home

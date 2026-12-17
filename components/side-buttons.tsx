@@ -8,25 +8,25 @@ const sideActions = [
     label: "Register Pastor",
     href: "/membership?type=pastor",
     icon: Users,
-    bg: "from-[#3A0353] to-[#8048AA]",
+    bg: "from-[#3A0E2A] to-[#5E1A44]",
     foreground: "text-white",
-    iconColor: "text-[#F8D299]",
+    iconColor: "text-[#F2AE1C]",
   },
   {
     label: "Register a Church",
     href: "/membership?type=church",
     icon: Church,
-    bg: "from-[#4F1A74] to-[#8048AA]",
+    bg: "from-[#5E1A44] to-[#5E1A44]",
     foreground: "text-white",
-    iconColor: "text-[#F8D299]",
+    iconColor: "text-[#F2AE1C]",
   },
   {
     label: "Register an Ad",
     href: "/membership?type=advert",
     icon: Megaphone,
-    bg: "from-[#F59E51] to-[#F8D299]",
-    foreground: "text-[#3A0353]",
-    iconColor: "text-[#3A0353]",
+    bg: "from-[#F2AE1C] to-[#F2AE1C]",
+    foreground: "text-[#3A0E2A]",
+    iconColor: "text-[#3A0E2A]",
   },
 ]
 
@@ -39,7 +39,7 @@ export function SideButtons() {
           <Link
             key={action.label}
             href={action.href}
-            className={`flex items-center gap-2 rounded-l-xl border border-white/15 bg-gradient-to-r ${action.bg} py-3 pl-3 pr-4 shadow-[0_10px_28px_rgba(58,3,83,0.22)] transition-all duration-300 hover:pr-6 hover:shadow-[0_12px_32px_rgba(58,3,83,0.3)] focus-visible:outline-white`}
+            className={`flex items-center gap-2 rounded-l-xl border border-white/15 bg-gradient-to-r ${action.bg} py-3 pl-3 pr-4 shadow-[0_10px_28px_rgba(58,14,42,0.22)] transition-all duration-300 hover:pr-6 hover:shadow-[0_12px_32px_rgba(58,14,42,0.3)] focus-visible:outline-white`}
           >
             <Icon className={`h-5 w-5 shrink-0 ${action.iconColor}`} aria-hidden="true" />
             <span className={`whitespace-nowrap text-xs font-bold uppercase tracking-wide ${action.foreground}`}>

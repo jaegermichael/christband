@@ -8,7 +8,7 @@ import { getPaynowConfig } from "@/lib/paynow"
 export const dynamic = "force-dynamic"
 
 export const metadata = {
-  title: "Checkout | ChristBand",
+  title: "Checkout | Christbrand",
 }
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
@@ -22,7 +22,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
         <PageHeader
           badge="Subscribe"
           title="Checkout"
-          description="Complete your ChristBand subscription securely with Paynow."
+          description="Complete your Christbrand subscription securely with Paynow."
         />
         <section className="mx-auto max-w-xl px-4 py-12">
           <CheckoutForm

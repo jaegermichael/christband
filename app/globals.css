@@ -5,58 +5,58 @@
 
 :root {
   --background: #FFFFFF;
-  --foreground: #3A0353;
+  --foreground: #3A0E2A;
   --card: #FFFFFF;
-  --card-foreground: #3A0353;
+  --card-foreground: #3A0E2A;
   --popover: #FFFFFF;
-  --popover-foreground: #3A0353;
-  --primary: #3A0353;
+  --popover-foreground: #3A0E2A;
+  --primary: #3A0E2A;
   --primary-foreground: #FFFFFF;
-  --secondary: #F8D299;
-  --secondary-foreground: #3A0353;
-  --muted: #F5EEF9;
-  --muted-foreground: #6E5A79;
-  --accent: #8048AA;
+  --secondary: #F2AE1C;
+  --secondary-foreground: #3A0E2A;
+  --muted: #FFF7FB;
+  --muted-foreground: #6F5063;
+  --accent: #5E1A44;
   --accent-foreground: #FFFFFF;
   --destructive: #ef766d;
-  --destructive-foreground: #3A0353;
-  --border: rgba(58, 3, 83, 0.14);
-  --input: rgba(58, 3, 83, 0.18);
-  --ring: #8048AA;
-  --chart-1: #8048AA;
-  --chart-2: #F59E51;
-  --chart-3: #3A0353;
-  --chart-4: #F8D299;
-  --chart-5: #6E2A96;
+  --destructive-foreground: #3A0E2A;
+  --border: rgba(58, 14, 42, 0.14);
+  --input: rgba(58, 14, 42, 0.18);
+  --ring: #5E1A44;
+  --chart-1: #5E1A44;
+  --chart-2: #AE6510;
+  --chart-3: #3A0E2A;
+  --chart-4: #F2AE1C;
+  --chart-5: #853358;
   --radius: 0.9rem;
-  --sidebar: #F7F2FA;
-  --sidebar-foreground: #3A0353;
-  --sidebar-primary: #3A0353;
+  --sidebar: #FFF7FB;
+  --sidebar-foreground: #3A0E2A;
+  --sidebar-primary: #3A0E2A;
   --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #EEE3F5;
-  --sidebar-accent-foreground: #3A0353;
-  --sidebar-border: rgba(58, 3, 83, 0.14);
-  --sidebar-ring: #8048AA;
+  --sidebar-accent: #F5E4ED;
+  --sidebar-accent-foreground: #3A0E2A;
+  --sidebar-border: rgba(58, 14, 42, 0.14);
+  --sidebar-ring: #5E1A44;
   --chart-background: #FFFFFF;
-  --chart-foreground: #3A0353;
-  --chart-foreground-muted: #6E5A79;
+  --chart-foreground: #3A0E2A;
+  --chart-foreground-muted: #6F5063;
   --chart-line-primary: var(--chart-1);
   --chart-line-secondary: var(--chart-2);
-  --chart-crosshair: #3A0353;
-  --chart-grid: #E5D8EF;
+  --chart-crosshair: #3A0E2A;
+  --chart-grid: #EAD4E0;
   --chart-brush-border: var(--chart-grid);
-  --chart-tooltip-background: #3A0353;
+  --chart-tooltip-background: #3A0E2A;
   --chart-tooltip-foreground: #FFFFFF;
-  --chart-tooltip-muted: #D9C5E6;
+  --chart-tooltip-muted: #EAD4E0;
   --chart-marker-background: #FFFFFF;
-  --chart-marker-border: #8048AA;
-  --chart-marker-foreground: #3A0353;
-  --chart-label: #6E5A79;
-  --chart-scale-01: #F7F2FA;
-  --chart-scale-02: #E8D8F0;
-  --chart-scale-03: #C6A6D7;
-  --chart-scale-04: #A66EBE;
-  --chart-scale-05: #8048AA;
+  --chart-marker-border: #5E1A44;
+  --chart-marker-foreground: #3A0E2A;
+  --chart-label: #6F5063;
+  --chart-scale-01: #FFF7FB;
+  --chart-scale-02: #EED6E3;
+  --chart-scale-03: #CFA0BA;
+  --chart-scale-04: #9B557C;
+  --chart-scale-05: #5E1A44;
   --chart-scale-pattern-color: #FFFFFF;
 }
 
@@ -134,12 +134,12 @@
 
   body {
     @apply bg-background text-foreground;
-    background-image: radial-gradient(circle at 12% 0%, rgba(128, 72, 170, 0.08), transparent 32rem), radial-gradient(circle at 92% 72%, rgba(245, 158, 81, 0.08), transparent 28rem);
+    background-image: radial-gradient(circle at 12% 0%, rgba(94, 26, 68, 0.08), transparent 32rem), radial-gradient(circle at 92% 72%, rgba(242, 174, 28, 0.08), transparent 28rem);
   }
 
   ::selection {
-    background: rgba(248, 210, 153, 0.9);
-    color: #3A0353;
+    background: rgba(242, 174, 28, 0.9);
+    color: #3A0E2A;
   }
 
   :focus-visible {
@@ -164,11 +164,11 @@
   }
 
   .brand-glow {
-    box-shadow: 0 0 0 1px rgba(248, 210, 153, 0.18), 0 22px 80px rgba(109, 45, 168, 0.35);
+    box-shadow: 0 0 0 1px rgba(242, 174, 28, 0.18), 0 22px 80px rgba(94, 26, 68, 0.35);
   }
 
   .gold-rule {
-    background: linear-gradient(90deg, transparent, rgba(248, 210, 153, 0.9), transparent);
+    background: linear-gradient(90deg, transparent, rgba(242, 174, 28, 0.9), transparent);
   }
 
   .prose-policy h2 {
@@ -176,7 +176,7 @@
   }
 
   .prose-policy h3 {
-    @apply mt-7 font-semibold text-secondary;
+    @apply mt-7 font-semibold text-accent;
   }
 
   .prose-policy p {
@@ -189,22 +189,22 @@
 }
 
 .dark {
-  --chart-background: #3A0353;
+  --chart-background: #3A0E2A;
   --chart-foreground: #fff9ef;
-  --chart-foreground-muted: #E8DDF0;
-  --chart-crosshair: #F8D299;
-  --chart-grid: #5B1C87;
+  --chart-foreground-muted: #F5E4ED;
+  --chart-crosshair: #F2AE1C;
+  --chart-grid: #713252;
   --chart-brush-border: var(--chart-grid);
-  --chart-marker-background: #4F1A74;
-  --chart-marker-border: #6E2A96;
+  --chart-marker-background: #5E1A44;
+  --chart-marker-border: #853358;
   --chart-marker-foreground: #fff9ef;
-  --chart-label: #cdbed5;
-  --chart-scale-01: #2d1a43;
-  --chart-scale-02: #5B1C87;
-  --chart-scale-03: #54306f;
-  --chart-scale-04: #75409a;
-  --chart-scale-05: #A866C8;
-  --chart-scale-pattern-color: #3A0353;
+  --chart-label: #EAD4E0;
+  --chart-scale-01: #492038;
+  --chart-scale-02: #713252;
+  --chart-scale-03: #814764;
+  --chart-scale-04: #A86B8A;
+  --chart-scale-05: #CE9FBA;
+  --chart-scale-pattern-color: #3A0E2A;
 }
 
 @media (prefers-reduced-motion: reduce) {

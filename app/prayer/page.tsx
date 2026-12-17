@@ -88,6 +88,7 @@ export default function PrayerPage() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <PageHeader
+          artwork="/images/sections/prayer.webp"
           badge="Prayer"
           title="Prayer Corner"
           description="Share your prayer requests and stand in faith with believers across Zimbabwe. We are one body, praying together."

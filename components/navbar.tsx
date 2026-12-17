@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import Link from "next/link"
+import { BrandLogo } from "@/components/brand-logo"
 import { Menu, X, Cross, ChevronDown, MessageCircle } from "lucide-react"
 
 const navLinks = [
@@ -35,17 +36,24 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
 
+  const mobileToggle = useRef<HTMLButtonElement>(null)
+
   const closeMobile = () => {
     setMobileOpen(false)
     setOpenDropdown(null)
   }
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-white/10 bg-[#3A0353]/95 backdrop-blur-xl">
-      <div className="border-b border-white/10 bg-[#4F1A74] text-xs text-white/80">
+    <header onKeyDown={(event) => {
+      if (event.key === "Escape" && mobileOpen) {
+        closeMobile()
+        mobileToggle.current?.focus()
+      }
+    }} className="sticky top-0 z-50 w-full border-b border-border bg-white">
+      <div className="border-b border-white/10 bg-accent text-xs text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2">
           <span className="flex items-center gap-2 font-medium tracking-wide">
-            <Cross className="h-3.5 w-3.5 text-secondary" aria-hidden="true" />
+            <Cross className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />
             One platform. One community. Many churches. One Christ.
           </span>
           <div className="hidden items-center gap-4 md:flex">
@@ -58,34 +66,36 @@ export function Navbar() {
         </div>
       </div>
 
-      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-4 py-3" aria-label="Main navigation">
+      <nav className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 xl:gap-6 py-3" aria-label="Main navigation">
         <Link href="/" className="group flex shrink-0 items-center gap-2" onClick={closeMobile}>
-          <span className="relative flex h-10 w-10 items-center justify-center rounded-full border border-secondary/70 bg-secondary text-secondary-foreground shadow-[0_0_0_5px_rgba(242,181,68,0.10)]">
-            <Cross className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <span>
-            <span className="block font-serif text-xl font-bold tracking-tight text-white group-hover:text-secondary">ChristBand</span>
-            <span className="block text-[9px] font-semibold uppercase tracking-[0.25em] text-secondary">Connect · Worship · Serve</span>
-          </span>
+          <BrandLogo preload className="w-44 sm:w-52" />
         </Link>
 
-        <div className="hidden items-center gap-0.5 lg:flex">
+        <div className="hidden items-center gap-0.5 xl:flex">
           {navLinks.map((link) =>
             link.children ? (
-              <div key={link.label} className="relative" onMouseEnter={() => setOpenDropdown(link.label)} onMouseLeave={() => setOpenDropdown(null)}>
-                <Link
-                  href={link.href}
-                  aria-haspopup="menu"
+              <div key={link.label} className="relative" onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setOpenDropdown(null)
+              }} onKeyDown={(event) => {
+                if (event.key === "Escape" && openDropdown === link.label) {
+                  setOpenDropdown(null)
+                  event.currentTarget.querySelector("button")?.focus()
+                }
+              }}>
+                <button
+                  type="button"
+                  onClick={() => setOpenDropdown(openDropdown === link.label ? null : link.label)}
+                  aria-controls={openDropdown === link.label ? `desktop-${link.label.toLowerCase()}` : undefined}
                   aria-expanded={openDropdown === link.label}
-                  className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-secondary"
+                  className="flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-muted hover:text-accent"
                 >
                   {link.label}
                   <ChevronDown className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
+                </button>
                 {openDropdown === link.label && (
-                  <div className="absolute left-0 top-full z-50 min-w-[210px] rounded-lg border border-secondary/25 bg-[#211132] p-2 shadow-2xl" role="menu">
+                  <div className="absolute left-0 top-full z-50 min-w-[210px] rounded-lg border border-secondary/25 bg-primary p-2 shadow-2xl" id={`desktop-${link.label.toLowerCase()}`}>
                     {link.children.map((child) => (
-                      <Link key={child.href} href={child.href} role="menuitem" className="block rounded-md px-3 py-2 text-sm text-white/85 hover:bg-secondary/10 hover:text-secondary">
+                      <Link key={child.href} href={child.href} onClick={() => setOpenDropdown(null)} className="block rounded-md px-3 py-2 text-sm text-white/85 hover:bg-secondary/10 hover:text-secondary">
                         {child.label}
                       </Link>
                     ))}
@@ -93,7 +103,7 @@ export function Navbar() {
                 )}
               </div>
             ) : (
-              <Link key={link.href} href={link.href} className="rounded-md px-3 py-2 text-sm font-medium text-white/90 hover:bg-white/10 hover:text-secondary">
+              <Link key={link.href} href={link.href} className="rounded-md px-3 py-2 text-sm font-medium text-primary hover:bg-muted hover:text-accent">
                 {link.label}
               </Link>
             ),
@@ -101,17 +111,17 @@ export function Navbar() {
         </div>
 
         <div className="flex items-center gap-3">
-          <Link href="/membership" className="hidden rounded-md bg-secondary px-4 py-2 text-sm font-bold text-secondary-foreground shadow-[0_8px_24px_rgba(242,181,68,0.2)] hover:-translate-y-0.5 hover:bg-[#ffd16a] md:block">
+          <Link href="/membership" className="hidden rounded-md bg-secondary px-4 py-2 text-sm font-bold text-secondary-foreground shadow-[0_8px_24px_rgba(242,174,28,0.2)] hover:-translate-y-0.5 hover:bg-[#FFD27C] md:block">
             Join the community
           </Link>
-          <button onClick={() => setMobileOpen(!mobileOpen)} className="rounded-md border border-white/10 p-2 text-white hover:border-secondary/50 hover:text-secondary lg:hidden" aria-label="Toggle navigation menu" aria-expanded={mobileOpen} aria-controls="mobile-menu">
+          <button ref={mobileToggle} type="button" onClick={() => mobileOpen ? closeMobile() : setMobileOpen(true)} className="rounded-md border border-border p-2 text-primary hover:border-accent hover:text-accent xl:hidden" aria-label="Toggle navigation menu" aria-expanded={mobileOpen} aria-controls={mobileOpen ? "mobile-menu" : undefined}>
             {mobileOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
       </nav>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="border-t border-secondary/20 bg-[#211132] px-4 pb-5 lg:hidden">
+        <div id="mobile-menu" className="max-h-[60dvh] overflow-y-auto border-t border-secondary/20 bg-primary px-4 pb-5 xl:hidden">
           {navLinks.map((link) =>
             link.children ? (
               <div key={link.label} className="border-b border-white/10">
