@@ -103,24 +103,24 @@ export function Hero() {
           </div>
         ))}
         <div className="absolute inset-0 bg-[linear-gradient(0deg,#3A0E2A_5%,rgba(58,14,42,.96)_30%,rgba(58,14,42,.47)_57%,rgba(58,14,42,.16)_100%)] md:bg-[linear-gradient(90deg,#3A0E2A_14%,rgba(58,14,42,.98)_29%,rgba(58,14,42,.65)_57%,rgba(58,14,42,.16)_93%),linear-gradient(0deg,rgba(58,14,42,.58),transparent_38%)]" aria-hidden="true" />
-        <div className="relative mx-auto grid min-h-[min(620px,calc(100svh-100px))] max-w-7xl content-end px-5 pb-36 pt-36 sm:px-8 md:min-h-[min(700px,calc(100svh-92px))] md:content-center md:px-10 md:pb-32 md:pt-20" aria-live={rotating ? "off" : "polite"}>
+        <div className="relative mx-auto grid min-h-[min(500px,calc(100svh-220px))] max-w-7xl content-end px-5 pb-7 pt-24 sm:px-8 md:min-h-0 md:content-center md:px-10 md:pb-4 md:pt-8" aria-live={rotating ? "off" : "polite"}>
           {slides.map(({ label, detail, href, action }, index) => (
             <div key={label} aria-hidden={index !== active} inert={index !== active} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${slides.length}`} className={`col-start-1 row-start-1 self-end transition-opacity duration-500 motion-reduce:transition-none ${index === active ? "opacity-100" : "pointer-events-none opacity-0"}`}>
-              <p className="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.19em] text-secondary sm:text-xs">
+              <p className="mb-3 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.19em] text-secondary sm:text-xs">
                 <span className="h-px w-7 shrink-0 bg-secondary" aria-hidden="true" />
                 Zimbabwe’s Christian community
               </p>
-              <h2 className="font-serif text-[clamp(3.5rem,9.3vw,8.5rem)] font-semibold leading-[0.87] tracking-[-0.065em]">
+              <h2 className="font-serif text-[clamp(3.5rem,8.4vw,7rem)] font-semibold leading-[0.87] tracking-[-0.065em]">
                 {label},<br /><span className="font-normal italic text-secondary">together.</span>
               </h2>
-              <p className="mt-6 max-w-md text-sm leading-7 text-white/90 sm:text-lg sm:leading-8">{detail}</p>
-              <Link href={href} className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-secondary px-5 py-3 text-sm font-bold text-secondary-foreground transition-colors hover:bg-[#FFD16A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+              <p className="mt-4 max-w-md text-sm leading-7 text-white/90 sm:text-lg sm:leading-8">{detail}</p>
+              <Link href={href} className="mt-4 inline-flex min-h-12 items-center gap-3 rounded-lg bg-secondary px-5 py-3 text-sm font-bold text-secondary-foreground transition-colors hover:bg-[#FFD16A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
                 {action} <ArrowUpRight className="size-4" aria-hidden="true" />
               </Link>
             </div>
           ))}
         </div>
-        <div className="absolute inset-x-0 bottom-14 mx-auto flex max-w-7xl items-center gap-2 px-5 sm:px-8 md:bottom-16 md:px-10">
+        <div className="relative mx-auto flex max-w-7xl items-center gap-2 px-5 pb-4 sm:px-8 md:px-10">
           {!reducedMotion && (
             <button type="button" onClick={() => setPlaying((current) => !current)} aria-label={playing ? "Pause slide rotation" : "Play slide rotation"} className={controlStyle}>
               {playing ? <Pause aria-hidden="true" className="size-4" /> : <Play aria-hidden="true" className="size-4" />}
@@ -134,9 +134,8 @@ export function Hero() {
           ))}
           <button type="button" onClick={() => select(active + 1)} aria-label="Next slide" className={controlStyle}><ChevronRight aria-hidden="true" className="size-5" /></button>
         </div>
-      </section>
 
-      <nav aria-label="Explore Christbrand" className="relative z-10 mx-auto -mt-9 max-w-7xl px-4 sm:px-8 md:-mt-12 md:px-10">
+      <nav aria-label="Explore Christbrand" className="relative z-10 mx-auto max-w-7xl px-4 pb-6 sm:px-8 md:px-10 md:pb-5">
         <div className="grid grid-cols-2 overflow-hidden rounded-2xl border border-border bg-white shadow-[0_18px_50px_rgba(58,14,42,.12)] md:grid-cols-4">
           {quickRoutes.map(({ label, detail, href, icon: Icon }, index) => (
             <Link
@@ -155,6 +154,7 @@ export function Hero() {
           ))}
         </div>
       </nav>
+      </section>
     </>
   )
 }

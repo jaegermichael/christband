@@ -35,3 +35,7 @@ Added 15 optimized illustrations and unique in-site graphics for directory, even
 ## 17 Dec 2026: Hero carousel and site motion
 
 Three hero slides with crossfades, pause and manual controls, focus and hover pause, hidden-tab handling, reduced-motion support. Added route-aware scroll reveals and hover motion. Build passed, manual controls and CTA destinations checked; no overflow at 320/375/1440px and no console errors. Local preview on port 3017.
+
+- 17 Dec 2026: Moved the four-shortcut card fully inside the carousel hero. Build passed and panel containment, carousel control clearance and page widths checked at 320/375/1440px.
+
+- 17 Dec 2026: Tightened hero title and vertical spacing after screenshot feedback. Verified full shortcut panel within a 1366x680 viewport; build passed.
