@@ -2,25 +2,23 @@
 
 import Image from "next/image"
 import { useState } from "react"
-import { ProductArtwork } from "@/components/catalogue-art"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
-import { MessageCircle, Star } from "lucide-react"
-import Link from "next/link"
+import { MessageCircle } from "lucide-react"
 
-type Product = { name: string; category: string; price: string; priceZIG?: string; rating?: number; description: string; artwork?: number; image?: string }
+type Product = { name: string; category: string; price: string; priceZIG?: string; description: string; image: string }
 
 const products: Product[] = [
   { name: "Faith Over Fear T-Shirt", category: "Apparel", price: "$10.00", description: "Midnight black Christian streetwear with a gold cross and faith-inspired lettering.", image: "/images/shop/faith-over-fear-shirt.webp" },
   { name: "By Grace Cap", category: "Apparel", price: "$5.00", description: "Deep plum baseball cap with gold cross and By Grace embroidery.", image: "/images/shop/by-grace-cap.webp" },
-  { artwork: 0, name: "Christbrand Cross Necklace", category: "Jewellery", price: "$12.00", priceZIG: "ZiG 45", rating: 4.9, description: "Elegant gold-plated cross pendant on a fine chain. A beautiful symbol of faith." },
-  { artwork: 2, name: "Shona/Ndebele Study Bible", category: "Bibles", price: "$25.00", priceZIG: "ZiG 95", rating: 5.0, description: "Complete study Bible with commentary in Shona and Ndebele. Leather-bound edition." },
-  { artwork: 3, name: "Prayer Journal — Daily Walk", category: "Stationery", price: "$8.00", priceZIG: "ZiG 30", rating: 4.8, description: "Guided prayer journal with 365 daily prompts. Gold-embossed cover." },
-  { artwork: 4, name: "Worship Hymnal Collection", category: "Music", price: "$10.00", priceZIG: "ZiG 38", rating: 4.6, description: "USB drive with 200+ worship songs from Zimbabwean gospel artists." },
-  { artwork: 5, name: "Anointing Oil Gift Set", category: "Spiritual Items", price: "$18.00", priceZIG: "ZiG 68", rating: 4.8, description: "Premium olive oil gift set with frankincense and myrrh blends. 3 bottles included." },
-  { artwork: 6, name: "Church Wall Calendar 2026", category: "Stationery", price: "$5.00", priceZIG: "ZiG 19", rating: 4.5, description: "Beautiful calendar featuring Zimbabwean church photography and daily scripture verses." },
-  { artwork: 7, name: "Christbrand Wristband Pack", category: "Accessories", price: "$3.00", priceZIG: "ZiG 11", rating: 4.7, description: "Pack of 5 silicone wristbands with faith-inspired messages. Purple and gold colours." },
+  { name: "Christbrand Cross Necklace", category: "Jewellery", price: "$12.00", priceZIG: "ZiG 45", description: "Elegant gold-plated cross pendant on a fine chain. A beautiful symbol of faith.", image: "/images/shop/cross-necklace.webp" },
+  { name: "Shona/Ndebele Study Bible", category: "Bibles", price: "$25.00", priceZIG: "ZiG 95", description: "Complete study Bible with commentary in Shona and Ndebele. Leather-bound edition.", image: "/images/shop/study-bible.webp" },
+  { name: "Prayer Journal — Daily Walk", category: "Stationery", price: "$8.00", priceZIG: "ZiG 30", description: "Guided prayer journal with 365 daily prompts. Gold-embossed cover.", image: "/images/shop/daily-walk-journal.webp" },
+  { name: "Worship Hymnal Collection", category: "Music", price: "$10.00", priceZIG: "ZiG 38", description: "USB drive with 200+ worship songs from Zimbabwean gospel artists.", image: "/images/shop/worship-collection.webp" },
+  { name: "Anointing Oil Gift Set", category: "Spiritual Items", price: "$18.00", priceZIG: "ZiG 68", description: "Premium olive oil gift set with frankincense and myrrh blends. 3 bottles included.", image: "/images/shop/anointing-oil.webp" },
+  { name: "Church Wall Calendar 2026", category: "Stationery", price: "$5.00", priceZIG: "ZiG 19", description: "Beautiful calendar featuring Zimbabwean church photography and daily scripture verses.", image: "/images/shop/church-calendar.webp" },
+  { name: "Christbrand Wristband Pack", category: "Accessories", price: "$3.00", priceZIG: "ZiG 11", description: "Pack of 5 silicone wristbands with faith-inspired messages. Purple and gold colours.", image: "/images/shop/faith-wristbands.webp" },
 ]
 
 const shopCategories = ["All", "Jewellery", "Apparel", "Bibles", "Stationery", "Music", "Spiritual Items", "Accessories"]
@@ -41,6 +39,7 @@ export default function ShopPage() {
         />
 
         <section className="mx-auto max-w-7xl px-4 py-12">
+          <p className="mb-4 text-sm text-muted-foreground">Browse the current product design previews and indicative prices. Contact Christbrand to confirm availability.</p>
           {/* Category filters */}
           <div className="mb-8 flex flex-wrap gap-2">
             {shopCategories.map((cat) => (
@@ -51,40 +50,24 @@ export default function ShopPage() {
           </div>
 
           {/* Products grid */}
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {visibleProducts.map((product) => (
-              <div key={product.name} className="group rounded-2xl border border-border bg-card/50 shadow-sm transition-all hover:shadow-lg hover:border-secondary/50 overflow-hidden">
+              <div key={product.name} className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card/50 shadow-sm transition-all hover:border-secondary/50 hover:shadow-lg">
                 <div className="relative aspect-square overflow-hidden bg-[#f5efe5]">
-                  {product.image ? (
-                    <>
-                      <Image src={product.image} alt={product.name + " design mockup"} fill sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
-                      <span className="absolute bottom-3 left-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-primary">AI design preview</span>
-                    </>
-                  ) : <ProductArtwork index={product.artwork!} />}
+                  <Image src={product.image} alt={product.name + " design mockup"} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-500 motion-safe:group-hover:scale-105" />
+                  <span className="absolute bottom-3 left-3 rounded bg-white/95 px-2.5 py-1 text-[10px] font-semibold text-primary">AI design preview</span>
                 </div>
-                <div className="p-5">
-                  <span className="inline-block rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-primary">{product.category}</span>
+                <div className="flex flex-1 flex-col p-5">
+                  <span className="inline-block self-start rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-primary">{product.category}</span>
                   <h3 className="mt-2 font-serif font-bold text-foreground">{product.name}</h3>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{product.description}</p>
-                  <div className="mt-3 flex items-center justify-between">
-                    <div>
-                      <span className="font-serif text-lg font-bold text-primary">{product.price}</span>
-                      <span className="ml-2 text-xs text-muted-foreground">{product.priceZIG ?? "USD"}</span>
-                    </div>
-                    {product.rating !== undefined && <div className="flex items-center gap-1 text-xs text-secondary">
-                      <Star className="h-3.5 w-3.5 fill-secondary" />
-                      {product.rating}
-                    </div>}
+                  <div className="mt-auto pt-3">
+                    <span className="font-serif text-lg font-bold text-primary">{product.price}</span>
+                    <span className="ml-2 text-xs text-muted-foreground">{product.priceZIG ?? "USD"}</span>
                   </div>
-                  {product.image ? (
-                    <a href={`https://wa.me/263780396185?text=${encodeURIComponent(`Hello Christbrand, I am interested in the ${product.name} (${product.price} USD). Is it available?`)}`} target="_blank" rel="noreferrer" className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2.5 text-center text-sm font-medium text-white transition-all hover:bg-primary/90">
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask about availability
-                    </a>
-                  ) : (
-                    <Link href={`/cart?item=${encodeURIComponent(product.name)}`} className="mt-3 block w-full rounded-xl bg-gradient-to-r from-primary to-secondary py-2.5 text-center text-sm font-medium text-primary-foreground transition-all hover:brightness-110">
-                      Add to Cart
-                    </Link>
-                  )}
+                  <a href={`https://wa.me/263780396185?text=${encodeURIComponent(`Hello Christbrand, I am interested in the ${product.name} (${product.price} USD). Is it available?`)}`} target="_blank" rel="noreferrer" className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-3 py-2.5 text-center text-sm font-medium text-white transition-all hover:bg-primary/90">
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" /> Ask about availability
+                  </a>
                 </div>
               </div>
             ))}
