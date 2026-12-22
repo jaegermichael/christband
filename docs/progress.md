@@ -39,3 +39,9 @@ Three hero slides with crossfades, pause and manual controls, focus and hover pa
 - 17 Dec 2026: Moved the four-shortcut card fully inside the carousel hero. Build passed and panel containment, carousel control clearance and page widths checked at 320/375/1440px.
 
 - 17 Dec 2026: Tightened hero title and vertical spacing after screenshot feedback. Verified full shortcut panel within a 1366x680 viewport; build passed.
+
+## 18 Dec 2026: Paynow checkout page
+
+Redesigned subscription checkout with selectable EcoCash, OneMoney and Paynow web methods, billing fields, USD order summary, plan change and support links. Controls remain visible when payment configuration is absent, with submission disabled. Added duplicate-submission guard and payment status retry/error handling. Production build passed; browser checked method switching and 320/375/1440px layouts without console errors. Real Paynow credentials and transaction verification remain pending.
+
+- 18 Dec 2026: Replaced checkout method glyphs with original EcoCash, OneMoney and Paynow assets sourced from the Paynow website. Preserved colours/proportions and recorded asset URLs in public/images/payments/SOURCES.md. Production build and logo loading checked.

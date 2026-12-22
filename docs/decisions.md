@@ -14,3 +14,5 @@
 - 17 Dec 2026: Use the supplied original transparent Christbrand PNG in public navigation, footer and admin. CSS frames the transparent padding. A white backing keeps the burgundy mark readable on wine surfaces.
 
 - 17 Dec 2026: Hero rotates every 7 seconds. Manual navigation stops rotation. Reduced-motion disables autoplay and transitions. Scroll reveals only enhance content below the first viewport.
+
+- 18 Dec 2026: Retain existing subscription prices and Paynow API flow. Always show the checkout form for review; block payment initiation when credentials are unavailable. Keep manual activation disclosure in the summary. Payment failures ask customers to check debits before retrying.

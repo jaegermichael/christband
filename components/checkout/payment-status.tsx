@@ -22,10 +22,13 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
   const [status, setStatus] = useState<Status>(reference ? "pending" : "notfound")
   const [info, setInfo] = useState<PaymentInfo | null>(null)
   const [timedOut, setTimedOut] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const tracked = useRef(false)
 
   useEffect(() => {
     if (!reference) return
+    setTimedOut(false)
+    setStatus("pending")
     let cancelled = false
     let timer: ReturnType<typeof setTimeout> | undefined
     const started = Date.now()
@@ -40,11 +43,19 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
         setStatus("notfound")
         return
       } else if (response.ok) {
-        const data = (await response.json()) as PaymentInfo
+        const data = (await response.json().catch(() => null)) as PaymentInfo | null
+        if (!data || !["pending", "paid", "failed", "refunded"].includes(data.status)) {
+          setStatus("error")
+          if (Date.now() - started > MAX_WAIT_MS) setTimedOut(true)
+          else timer = setTimeout(check, POLL_INTERVAL_MS)
+          return
+        }
         if (cancelled) return
         setInfo(data)
         setStatus(data.status)
         if (data.status !== "pending") return
+      } else {
+        setStatus("error")
       }
 
       if (Date.now() - started > MAX_WAIT_MS) {
@@ -59,7 +70,7 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
       cancelled = true
       if (timer) clearTimeout(timer)
     }
-  }, [reference])
+  }, [reference, attempt])
 
   useEffect(() => {
     if (status === "paid" && info && !tracked.current) {
@@ -68,19 +79,19 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
     }
   }, [status, info])
 
-  const card = "rounded-2xl border border-[#E8E0D0] bg-white p-8 text-center shadow-sm"
+  const card = "rounded-2xl border border-[#E9D6E0] bg-white p-8 text-center shadow-sm"
 
   if (status === "paid") {
     return (
       <div className={card} role="status">
         <CheckCircle2 className="mx-auto h-14 w-14 text-emerald-600" aria-hidden="true" />
-        <h2 className="mt-4 font-serif text-2xl font-bold text-[#2F0B20]">Payment received</h2>
+        <h2 className="mt-4 font-serif text-2xl font-bold text-[#3A0E2A]">Payment received</h2>
         <p className="mt-3 text-[#7A5A6D]">
           Thank you. Your payment of ${info?.amount} for {info?.description ?? "your subscription"} was successful.
           The Christbrand team will activate your plan and contact you.
         </p>
         <p className="mt-2 text-xs text-[#7A5A6D]">Reference: {reference}</p>
-        <Link href="/" className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-white">
+        <Link href="/" className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#5E1A44] to-[#5E1A44] px-6 py-3 text-sm font-semibold text-white">
           Back to Home
         </Link>
       </div>
@@ -91,17 +102,17 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
     return (
       <div className={card} role="alert">
         <XCircle className="mx-auto h-14 w-14 text-red-600" aria-hidden="true" />
-        <h2 className="mt-4 font-serif text-2xl font-bold text-[#2F0B20]">
+        <h2 className="mt-4 font-serif text-2xl font-bold text-[#3A0E2A]">
           {status === "refunded" ? "Payment refunded" : "Payment not completed"}
         </h2>
         <p className="mt-3 text-[#7A5A6D]">
           {status === "refunded"
             ? "This payment was refunded by Paynow."
-            : "The payment was cancelled or didn't go through. No money was taken for this attempt."}
+            : "This payment could not be confirmed. If your wallet or bank shows a debit, contact Christbrand with your reference before trying again."}
         </p>
         <Link
           href={info?.plan ? `/checkout?plan=${info.plan}` : "/subscriptions"}
-          className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-white"
+          className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#5E1A44] to-[#5E1A44] px-6 py-3 text-sm font-semibold text-white"
         >
           Try again
         </Link>
@@ -112,9 +123,9 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
   if (status === "notfound") {
     return (
       <div className={card}>
-        <h2 className="font-serif text-2xl font-bold text-[#2F0B20]">Payment not found</h2>
+        <h2 className="font-serif text-2xl font-bold text-[#3A0E2A]">Payment not found</h2>
         <p className="mt-3 text-[#7A5A6D]">We couldn't find this payment. If money was taken, contact Christbrand on WhatsApp with your Paynow receipt.</p>
-        <Link href="/subscriptions" className="mt-6 inline-block text-sm font-semibold text-[#551839] underline-offset-4 hover:underline">
+        <Link href="/subscriptions" className="mt-6 inline-block text-sm font-semibold text-[#5E1A44] underline-offset-4 hover:underline">
           View subscription plans
         </Link>
       </div>
@@ -124,11 +135,11 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
   return (
     <div className={card} role="status" aria-live="polite">
       {instructions ? (
-        <Smartphone className="mx-auto h-14 w-14 text-[#551839]" aria-hidden="true" />
+        <Smartphone className="mx-auto h-14 w-14 text-[#5E1A44]" aria-hidden="true" />
       ) : (
-        <Loader2 className="mx-auto h-14 w-14 animate-spin text-[#551839] motion-reduce:animate-none" aria-hidden="true" />
+        <Loader2 className="mx-auto h-14 w-14 animate-spin text-[#5E1A44] motion-reduce:animate-none" aria-hidden="true" />
       )}
-      <h2 className="mt-4 font-serif text-2xl font-bold text-[#2F0B20]">
+      <h2 className="mt-4 font-serif text-2xl font-bold text-[#3A0E2A]">
         {instructions ? "Approve the payment on your phone" : "Confirming your payment..."}
       </h2>
       {instructions && <p className="mt-3 text-[#7A5A6D]">{instructions}</p>}
@@ -139,7 +150,8 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
             ? "Having trouble reaching the server. We'll keep trying..."
             : "This page updates automatically. Please don't close it."}
       </p>
-      <p className="mt-2 text-xs text-[#7A5A6D]">Reference: {reference}</p>
+      <p className="mt-2 break-all text-xs text-[#7A5A6D]">Reference: {reference}</p>
+      {(timedOut || status === "error") && <button type="button" onClick={() => setAttempt((value) => value + 1)} className="mt-5 rounded-lg bg-secondary px-5 py-3 text-sm font-bold text-secondary-foreground">Check payment again</button>}
     </div>
   )
 }

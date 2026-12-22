@@ -1,15 +1,13 @@
+import Link from "next/link"
+import { ArrowLeft, Check, CircleHelp, CreditCard, ShieldCheck } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { PageHeader } from "@/components/page-header"
 import { CheckoutForm } from "@/components/checkout/checkout-form"
-import { getPaidPlan, PLANS } from "@/lib/plans"
+import { getPaidPlan, PLANS, formatUsd } from "@/lib/plans"
 import { getPaynowConfig } from "@/lib/paynow"
 
 export const dynamic = "force-dynamic"
-
-export const metadata = {
-  title: "Checkout | Christbrand",
-}
+export const metadata = { title: "Checkout | Christbrand" }
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ plan?: string }> }) {
   const { plan: planId } = await searchParams
@@ -18,17 +16,46 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />
-      <main id="main-content" className="flex-1">
-        <PageHeader
-          badge="Subscribe"
-          title="Checkout"
-          description="Complete your Christbrand subscription securely with Paynow."
-        />
-        <section className="mx-auto max-w-xl px-4 py-12">
-          <CheckoutForm
-            plan={{ id: plan.id, name: plan.name, amountUsd: plan.amountUsd, period: plan.period }}
-            paymentsEnabled={Boolean(getPaynowConfig())}
-          />
+      <main id="main-content" className="flex-1 bg-muted/55">
+        <div className="border-b border-border bg-white">
+          <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 md:py-12">
+            <Link href="/subscriptions" className="inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline"><ArrowLeft className="size-4" aria-hidden="true" />Back to plans</Link>
+            <p className="mt-6 text-xs font-bold uppercase tracking-[.22em] text-accent">Christbrand membership</p>
+            <h1 className="mt-3 font-serif text-4xl font-semibold tracking-tight text-primary sm:text-5xl">A place to belong.</h1>
+            <p className="mt-3 max-w-xl text-sm leading-7 text-muted-foreground sm:text-base">Review your subscription, choose a payment method and complete your payment through Paynow.</p>
+          </div>
+        </div>
+        <section aria-label="Subscription checkout" className="mx-auto grid max-w-6xl items-start gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8 lg:py-12">
+          <CheckoutForm plan={{ id: plan.id, name: plan.name, amountUsd: plan.amountUsd, period: plan.period }} paymentsEnabled={Boolean(getPaynowConfig())} />
+          <aside className="min-w-0 space-y-5 lg:sticky lg:top-32">
+            <div className="overflow-hidden rounded-2xl border border-border bg-white">
+              <div className="bg-primary px-6 py-6 text-white">
+                <p className="text-xs font-bold uppercase tracking-[.2em] text-secondary">Order summary</p>
+                <h2 className="mt-3 font-serif text-3xl">{plan.name} membership</h2>
+                <p className="mt-2 text-sm text-white/80">One month on Christbrand</p>
+              </div>
+              <div className="px-6 py-6">
+                <dl className="space-y-4 text-sm">
+                  <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Subscription</dt><dd className="font-semibold">{plan.name}</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Billing period</dt><dd>1 month</dd></div>
+                  <div className="flex justify-between gap-3"><dt className="text-muted-foreground">Currency</dt><dd>USD</dd></div>
+                  <div className="flex items-baseline justify-between gap-3 border-t border-border pt-5"><dt className="font-bold">Total due</dt><dd className="font-serif text-4xl font-semibold">{formatUsd(plan.amountUsd)}<span className="ml-2 font-sans text-xs font-normal">USD</span></dd></div>
+                </dl>
+                <Link href="/subscriptions" className="mt-5 inline-block text-sm font-semibold text-accent underline underline-offset-4">Choose a different plan</Link>
+                <div className="mt-6 space-y-3 border-t border-border pt-5 text-sm leading-6 text-muted-foreground">
+                  <p className="flex gap-2"><Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />Each payment covers one month. Renew when you choose.</p>
+                  <p className="flex gap-2"><Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden="true" />After payment confirmation, the Christbrand team activates your plan.</p>
+                </div>
+              </div>
+            </div>
+            <div className="rounded-2xl border border-border bg-white p-6">
+              <h2 className="flex items-center gap-2 font-bold"><CircleHelp className="size-5 text-accent" aria-hidden="true" />Need a hand?</h2>
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">For help with your subscription or a payment, send the team your payment reference.</p>
+              <a href="https://wa.me/263780396185" target="_blank" rel="noreferrer" className="mt-4 inline-block text-sm font-bold text-accent underline underline-offset-4">Chat with Christbrand</a>
+            </div>
+            <p className="flex items-start gap-2 px-2 text-xs leading-5 text-muted-foreground"><ShieldCheck className="mt-0.5 size-4 shrink-0" aria-hidden="true" />Card payments continue on Paynow. Mobile money payments are approved on your phone.</p>
+            <div className="flex gap-4 px-2 text-xs text-muted-foreground"><Link href="/privacy" className="hover:underline">Privacy policy</Link><Link href="/terms" className="hover:underline">Terms of service</Link></div>
+          </aside>
         </section>
       </main>
       <Footer />
