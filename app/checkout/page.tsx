@@ -31,7 +31,7 @@ export default async function CheckoutPage({ searchParams }: { searchParams: Pro
           </div>
         </div>
         <section aria-label={product ? "Product checkout" : "Subscription checkout"} className="mx-auto grid max-w-6xl items-start gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:gap-8 lg:py-12">
-          <CheckoutForm plan={{ id: plan.id, name: plan.name, amountUsd: plan.amountUsd, period: plan.period }} productId={product?.id} paymentsEnabled={Boolean(getPaynowConfig())} />
+          <CheckoutForm plan={{ id: plan.id, name: plan.name, amountUsd: plan.amountUsd, period: plan.period }} productId={product?.id} productImage={product?.image} paymentsEnabled={Boolean(getPaynowConfig())} />
           <aside className="min-w-0 space-y-5 lg:sticky lg:top-32">
             <div className="overflow-hidden rounded-2xl border border-border bg-white">
               <div className="bg-primary px-6 py-6 text-white">

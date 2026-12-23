@@ -23,10 +23,12 @@ export function CheckoutForm({
   plan,
   paymentsEnabled,
   productId,
+  productImage,
 }: {
   plan: { id: string; name: string; amountUsd: number; period: string }
   paymentsEnabled: boolean
   productId?: string
+  productImage?: string
 }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", method: "ecocash" as Method })
   const inFlight = useRef(false)
@@ -75,12 +77,21 @@ export function CheckoutForm({
 
   return (
     <div className="rounded-2xl border border-[#E8D4E0] bg-white p-4 shadow-[0_16px_52px_#3A0E2A12] sm:p-8">
-      <div className="flex items-baseline justify-between gap-4 border-b border-[#E8D4E0] pb-5">
-        <div>
+      <div className="flex items-center justify-between gap-3 border-b border-[#E8D4E0] pb-5 sm:gap-4">
+        {productImage && (
+          <Image
+            src={productImage}
+            alt={`${plan.name} design preview`}
+            width={96}
+            height={96}
+            className="size-16 shrink-0 rounded-xl border border-[#E8D4E0] object-cover sm:size-24"
+          />
+        )}
+        <div className="min-w-0 flex-1">
           <p className="text-xs font-semibold uppercase tracking-widest text-[#5E1A44]">{productId ? "Your product" : "Your plan"}</p>
-          <h2 className="mt-1 font-serif text-2xl font-bold text-[#3A0E2A]">{plan.name}</h2>
+          <h2 className="mt-1 break-words font-serif text-xl font-bold leading-tight text-[#3A0E2A] sm:text-2xl">{plan.name}</h2>
         </div>
-        <p className="text-right">
+        <p className="shrink-0 text-right">
           <span className="font-serif text-3xl font-bold text-[#3A0E2A]">{formatUsd(plan.amountUsd)}</span>
           <span className="block text-xs text-[#7A5A6D]">{productId ? "1 item" : "for 1 month"}</span>
         </p>
