@@ -79,6 +79,7 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
     }
   }, [status, info])
 
+  const productId = info?.plan?.startsWith("product:") ? info.plan.slice("product:".length) : undefined
   const card = "rounded-2xl border border-[#E9D6E0] bg-white p-8 text-center shadow-sm"
 
   if (status === "paid") {
@@ -88,7 +89,7 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
         <h2 className="mt-4 font-serif text-2xl font-bold text-[#3A0E2A]">Payment received</h2>
         <p className="mt-3 text-[#7A5A6D]">
           Thank you. Your payment of ${info?.amount} for {info?.description ?? "your subscription"} was successful.
-          The Christbrand team will activate your plan and contact you.
+          {productId ? "Keep your reference so Christbrand can arrange fulfilment of your order." : "The Christbrand team will activate your plan and contact you."}
         </p>
         <p className="mt-2 text-xs text-[#7A5A6D]">Reference: {reference}</p>
         <Link href="/" className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#5E1A44] to-[#5E1A44] px-6 py-3 text-sm font-semibold text-white">
@@ -111,7 +112,7 @@ export function PaymentStatusCard({ reference, instructions }: { reference: stri
             : "This payment could not be confirmed. If your wallet or bank shows a debit, contact Christbrand with your reference before trying again."}
         </p>
         <Link
-          href={info?.plan ? `/checkout?plan=${info.plan}` : "/subscriptions"}
+          href={productId ? `/checkout?product=${encodeURIComponent(productId)}` : info?.plan ? `/checkout?plan=${info.plan}` : "/subscriptions"}
           className="mt-6 inline-block rounded-xl bg-gradient-to-r from-[#5E1A44] to-[#5E1A44] px-6 py-3 text-sm font-semibold text-white"
         >
           Try again

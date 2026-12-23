@@ -22,9 +22,11 @@ const inputClass =
 export function CheckoutForm({
   plan,
   paymentsEnabled,
+  productId,
 }: {
   plan: { id: string; name: string; amountUsd: number; period: string }
   paymentsEnabled: boolean
+  productId?: string
 }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", method: "ecocash" as Method })
   const inFlight = useRef(false)
@@ -40,12 +42,12 @@ export function CheckoutForm({
     inFlight.current = true
     setError("")
     setSubmitting(true)
-    trackEvent("InitiateCheckout", { value: plan.amountUsd, currency: "USD", content_name: `${plan.name} subscription` })
+    trackEvent("InitiateCheckout", { value: plan.amountUsd, currency: "USD", content_name: productId ? plan.name : `${plan.name} subscription` })
 
     const response = await fetch("/api/payments/checkout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ plan: plan.id, ...form }),
+      body: JSON.stringify({ ...(productId ? { product: productId } : { plan: plan.id }), ...form }),
     }).catch(() => null)
     const data = response
       ? ((await response.json().catch(() => null)) as { error?: string; reference?: string; redirectUrl?: string; instructions?: string } | null)
@@ -75,18 +77,18 @@ export function CheckoutForm({
     <div className="rounded-2xl border border-[#E8D4E0] bg-white p-4 shadow-[0_16px_52px_#3A0E2A12] sm:p-8">
       <div className="flex items-baseline justify-between gap-4 border-b border-[#E8D4E0] pb-5">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#5E1A44]">Your plan</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-[#5E1A44]">{productId ? "Your product" : "Your plan"}</p>
           <h2 className="mt-1 font-serif text-2xl font-bold text-[#3A0E2A]">{plan.name}</h2>
         </div>
         <p className="text-right">
           <span className="font-serif text-3xl font-bold text-[#3A0E2A]">{formatUsd(plan.amountUsd)}</span>
-          <span className="block text-xs text-[#7A5A6D]">for 1 month</span>
+          <span className="block text-xs text-[#7A5A6D]">{productId ? "1 item" : "for 1 month"}</span>
         </p>
       </div>
 
       {!paymentsEnabled && (
         <div className="mt-6 rounded-xl border border-[#F2AE1C]/40 bg-[#F2AE1C]/10 p-4 text-sm text-[#3A0E2A]" role="status">
-          Online payments are currently unavailable. For help subscribing, please contact Christbrand on{" "}
+          Online payments are currently unavailable. For payment help, please contact Christbrand on{" "}
           <a href="https://wa.me/263780396185" className="font-semibold text-[#5E1A44] underline" target="_blank" rel="noreferrer">
             WhatsApp +263 78 039 6185
           </a>
@@ -194,12 +196,12 @@ export function CheckoutForm({
           {!paymentsEnabled ? "Payment unavailable" : submitting ? "Starting payment..." : `Pay ${formatUsd(plan.amountUsd)}`}
         </button>
         <p className="text-center text-xs text-[#7A5A6D]">
-          When available, payments are processed by Paynow Zimbabwe. Each payment covers one month and does not renew automatically.
+          {productId ? "Payments are processed by Paynow Zimbabwe. This is a one-time product payment." : "When available, payments are processed by Paynow Zimbabwe. Each payment covers one month and does not renew automatically."}
         </p>
       </form>
 
       <p className="mt-6 text-center text-sm">
-        <Link href="/subscriptions" className="text-[#5E1A44] underline-offset-4 hover:underline">Change plan</Link>
+        <Link href={productId ? "/shop" : "/subscriptions"} className="text-[#5E1A44] underline-offset-4 hover:underline">{productId ? "Continue shopping" : "Change plan"}</Link>
       </p>
     </div>
   )

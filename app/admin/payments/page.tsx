@@ -73,7 +73,7 @@ export default function AdminPaymentsPage() {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="font-serif text-2xl font-bold text-[#2F0B20]">Payments</h1>
-          <p className="text-sm text-[#7A5A6D]">Subscription payments made through Paynow</p>
+          <p className="text-sm text-[#7A5A6D]">Subscription and shop payments made through Paynow</p>
         </div>
         <Button variant="outline" size="sm" onClick={load} className="w-fit border-[#E8E0D0]">
           <RefreshCw className="mr-2 h-4 w-4" /> Refresh
@@ -121,7 +121,7 @@ export default function AdminPaymentsPage() {
           <TableHeader>
             <TableRow className="bg-[#F5F0E8]/50 hover:bg-[#F5F0E8]/50">
               <TableHead className="font-semibold text-[#2F0B20]">Payer</TableHead>
-              <TableHead className="font-semibold text-[#2F0B20]">Plan</TableHead>
+              <TableHead className="font-semibold text-[#2F0B20]">Plan or product</TableHead>
               <TableHead className="font-semibold text-[#2F0B20]">Amount</TableHead>
               <TableHead className="font-semibold text-[#2F0B20]">Method</TableHead>
               <TableHead className="font-semibold text-[#2F0B20]">Reference</TableHead>
@@ -146,7 +146,7 @@ export default function AdminPaymentsPage() {
                     <div className="text-xs text-[#7A5A6D]">{p.email}</div>
                     <div className="text-xs text-[#7A5A6D]">{p.phone}</div>
                   </TableCell>
-                  <TableCell className="capitalize text-[#2F0B20]">{p.plan ?? "-"}</TableCell>
+                  <TableCell className="capitalize text-[#2F0B20]">{p.plan?.startsWith("product:") ? p.description ?? p.plan : p.plan ?? "-"}</TableCell>
                   <TableCell className="font-semibold text-[#2F0B20]">${p.amount}</TableCell>
                   <TableCell className="text-[#7A5A6D]">{p.method}</TableCell>
                   <TableCell>

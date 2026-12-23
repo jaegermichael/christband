@@ -2,12 +2,14 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 import { prisma } from "@/lib/db"
 import { getPaidPlan } from "@/lib/plans"
+import { getShopProduct } from "@/lib/shop-products"
 import { getPaynowConfig, initiateMobilePayment, initiateWebPayment, PaynowError } from "@/lib/paynow"
 import { newPaymentReference, normalizeZimPhone } from "@/lib/payments"
 import { getSiteUrl } from "@/lib/site-url"
 
 const checkoutSchema = z.object({
-  plan: z.string(),
+  plan: z.string().optional(),
+  product: z.string().optional(),
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(200),
   phone: z.string().trim().max(30).optional().default(""),
@@ -20,7 +22,7 @@ export async function POST(request: Request) {
   const config = getPaynowConfig()
   if (!config) {
     return NextResponse.json(
-      { error: "Online payments are not switched on yet. Please contact Christbrand on WhatsApp to subscribe." },
+      { error: "Online payments are not switched on yet. Please contact Christbrand for payment help." },
       { status: 503 }
     )
   }
@@ -31,10 +33,12 @@ export async function POST(request: Request) {
   }
 
   const { name, email, method } = result.data
+  const product = getShopProduct(result.data.product)
   const plan = getPaidPlan(result.data.plan)
-  if (!plan) {
-    return NextResponse.json({ error: "Please choose a paid subscription plan." }, { status: 400 })
+  if ((result.data.product !== undefined && (!product || result.data.plan !== undefined)) || (!product && !plan)) {
+    return NextResponse.json({ error: "Please select a valid product or paid subscription plan." }, { status: 400 })
   }
+  const amount = product?.amountUsd ?? plan!.amountUsd
 
   const phone = result.data.phone ? normalizeZimPhone(result.data.phone) : null
   if (method !== "web" && !phone) {
@@ -43,7 +47,7 @@ export async function POST(request: Request) {
 
   const reference = newPaymentReference()
   const site = getSiteUrl(request)
-  const description = `Christbrand ${plan.name} subscription (1 month)`
+  const description = product ? `Christbrand shop: ${product.name} (1 item)` : `Christbrand ${plan!.name} subscription (1 month)`
 
   const payment = await prisma.payment.create({
     data: {
@@ -51,9 +55,9 @@ export async function POST(request: Request) {
       payerName: name,
       email,
       phone: phone ?? (result.data.phone || null),
-      plan: plan.id,
+      plan: product ? `product:${product.id}` : plan!.id,
       description,
-      amount: plan.amountUsd.toFixed(2),
+      amount: amount.toFixed(2),
       paymentMethod: methodLabels[method],
       status: "PENDING",
     },
@@ -61,7 +65,7 @@ export async function POST(request: Request) {
 
   const base = {
     reference,
-    amount: plan.amountUsd,
+    amount,
     additionalInfo: description,
     returnUrl: `${site}/checkout/complete?ref=${encodeURIComponent(reference)}`,
     resultUrl: `${site}/api/payments/paynow/result`,

@@ -16,7 +16,7 @@ export default async function CheckoutCompletePage({ searchParams }: { searchPar
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main id="main-content" className="flex-1">
-        <PageHeader badge="Subscribe" title="Payment Status" description="We're confirming your payment with Paynow." />
+        <PageHeader badge="Checkout" title="Payment Status" description="We're confirming your payment with Paynow." />
         <section className="mx-auto max-w-xl px-4 py-12">
           <PaymentStatusCard reference={ref ?? ""} />
         </section>
