@@ -4,6 +4,7 @@ import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
 import { Star, ShoppingCart, BookOpen, User } from "lucide-react"
 import Link from "next/link"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 
 const books = [
   { title: "Walking with God in Zimbabwe", author: "Pastor Emmanuel Chikwanda", category: "Devotional", price: "$12.00", priceZIG: "ZiG 45", rating: 4.9, description: "A heartfelt devotional exploring faith in the Zimbabwean context. 365 daily readings that connect Scripture to everyday life in our nation.", language: "English" },
@@ -59,19 +60,25 @@ export default function BooksPage() {
                   </div>
                   <p className="mt-2 text-xs text-muted-foreground leading-relaxed line-clamp-3">{book.description}</p>
                   <div className="mt-3 flex items-center justify-between">
+                    {PAYMENTS_OPEN ? (
                     <div>
                       <span className="font-serif text-lg font-bold text-primary">{book.price}</span>
                       <span className="ml-2 text-xs text-muted-foreground">{book.priceZIG}</span>
                     </div>
+                    ) : (
+                      <span className="text-sm font-semibold text-accent">Coming soon</span>
+                    )}
                     <div className="flex items-center gap-1 text-xs text-secondary">
                       <Star className="h-3.5 w-3.5 fill-secondary" />
                       {book.rating}
                     </div>
                   </div>
+                  {PAYMENTS_OPEN && (
                   <Link href={`/cart?item=${encodeURIComponent(book.title)}`} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-primary to-secondary py-2.5 text-sm font-medium text-primary-foreground transition-all hover:brightness-110 active:scale-[0.98]">
                     <ShoppingCart className="h-4 w-4" />
                     Add to Cart
                   </Link>
+                  )}
                 </div>
               </div>
             ))}

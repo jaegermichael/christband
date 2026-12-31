@@ -5,7 +5,8 @@ import { Footer } from "@/components/footer"
 import { CheckoutForm } from "@/components/checkout/checkout-form"
 import { getPaidPlan, PLANS, formatUsd } from "@/lib/plans"
 import { getShopProduct } from "@/lib/shop-products"
-import { notFound } from "next/navigation"
+import { notFound, redirect } from "next/navigation"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 import { getPaynowConfig } from "@/lib/paynow"
 
 export const dynamic = "force-dynamic"
@@ -13,6 +14,7 @@ export const metadata = { title: "Checkout | Christbrand" }
 
 export default async function CheckoutPage({ searchParams }: { searchParams: Promise<{ plan?: string; product?: string }> }) {
   const { plan: planId, product: productId } = await searchParams
+  if (!PAYMENTS_OPEN) redirect(productId ? "/shop" : "/membership")
   const product = getShopProduct(productId)
   if (productId !== undefined && !product) notFound()
   const plan = product ? { id: product.id, name: product.name, amountUsd: product.amountUsd, period: "1 item" } : getPaidPlan(planId) ?? PLANS.standard

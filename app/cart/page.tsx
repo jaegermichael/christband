@@ -1,10 +1,14 @@
 import Link from "next/link"
+import { redirect } from "next/navigation"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 import { Footer } from "@/components/footer"
 import { Navbar } from "@/components/navbar"
 import { PageHeader } from "@/components/page-header"
 import { CreditCard, ShoppingCart } from "lucide-react"
 
 export default function CartPage() {
+  if (!PAYMENTS_OPEN) redirect("/shop")
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />

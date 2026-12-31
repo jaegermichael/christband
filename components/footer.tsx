@@ -1,11 +1,12 @@
 import Link from "next/link"
 import { Phone, MapPin, MessageCircle, ArrowUpRight } from "lucide-react"
 import { BrandLogo } from "@/components/brand-logo"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 
 const footerSections = [
   { title: "Find community", links: [{ label: "Churches", href: "/churches" }, { label: "Pastors", href: "/pastors" }, { label: "Ministries", href: "/organisations" }, { label: "Businesses", href: "/businesses" }] },
   { title: "Grow together", links: [{ label: "Events", href: "/events" }, { label: "Prayer requests", href: "/prayer" }, { label: "Devotionals", href: "/devotionals" }, { label: "Gospel music", href: "/gospel" }] },
-  { title: "Take part", links: [{ label: "Christian store", href: "/shop" }, { label: "Membership", href: "/membership" }, { label: "Subscriptions", href: "/subscriptions" }, { label: "Contact", href: "/contact" }] },
+  { title: "Take part", links: [{ label: "Christian store", href: "/shop" }, { label: "Membership", href: "/membership" }, ...(PAYMENTS_OPEN ? [{ label: "Subscriptions", href: "/subscriptions" }] : []), { label: "Contact", href: "/contact" }] },
 ]
 
 export function Footer() {

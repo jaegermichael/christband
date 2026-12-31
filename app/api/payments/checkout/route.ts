@@ -6,6 +6,7 @@ import { getShopProduct } from "@/lib/shop-products"
 import { getPaynowConfig, initiateMobilePayment, initiateWebPayment, PaynowError } from "@/lib/paynow"
 import { newPaymentReference, normalizeZimPhone } from "@/lib/payments"
 import { getSiteUrl } from "@/lib/site-url"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 
 const checkoutSchema = z.object({
   plan: z.string().optional(),
@@ -19,6 +20,10 @@ const checkoutSchema = z.object({
 const methodLabels = { web: "Paynow (card / other)", ecocash: "EcoCash", onemoney: "OneMoney" } as const
 
 export async function POST(request: Request) {
+  if (!PAYMENTS_OPEN) {
+    return NextResponse.json({ error: "Payments are not open yet. Joining Christbrand is free." }, { status: 503 })
+  }
+
   const config = getPaynowConfig()
   if (!config) {
     return NextResponse.json(

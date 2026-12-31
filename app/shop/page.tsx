@@ -7,6 +7,7 @@ import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
 import Link from "next/link"
 import { SHOP_PRODUCTS } from "@/lib/shop-products"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 
 const shopCategories = ["All", "Jewellery", "Apparel", "Bibles", "Stationery", "Music", "Spiritual Items", "Accessories"]
 
@@ -22,11 +23,11 @@ export default function ShopPage() {
           artwork="/images/sections/shop.webp"
           badge="Shop"
           title="Christian Shop"
-          description="Browse faith-inspired merchandise, Bibles, apparel, and gifts. Prices shown in USD. Supporting local Christian artisans."
+          description={PAYMENTS_OPEN ? "Browse faith-inspired merchandise, Bibles, apparel, and gifts. Prices shown in USD. Supporting local Christian artisans." : "A first look at the faith-inspired merchandise, Bibles, apparel, and gifts we are preparing."}
         />
 
         <section className="mx-auto max-w-7xl px-4 py-12">
-          <p className="mb-4 text-sm text-muted-foreground">Browse product design previews and listed USD prices. Collection and delivery details are pending confirmation.</p>
+          <p className="mb-4 text-sm text-muted-foreground">{PAYMENTS_OPEN ? "Browse product design previews and listed USD prices. Collection and delivery details are pending confirmation." : "These are design previews. The shop is not open for orders yet."}</p>
           {/* Category filters */}
           <div className="mb-8 flex flex-wrap gap-2">
             {shopCategories.map((cat) => (
@@ -48,17 +49,22 @@ export default function ShopPage() {
                   <span className="inline-block self-start rounded-full bg-primary/10 px-2.5 py-0.5 text-[10px] font-semibold uppercase text-primary">{product.category}</span>
                   <h3 className="mt-2 font-serif font-bold text-foreground">{product.name}</h3>
                   <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{product.description}</p>
+                  {PAYMENTS_OPEN ? (<>
                   <div className="mt-auto pt-3">
                     <span className="font-serif text-lg font-bold text-primary">${product.amountUsd.toFixed(2)}</span>
                     <span className="ml-2 text-xs text-muted-foreground">USD</span>
                   </div>
                   <Link href={`/checkout?product=${encodeURIComponent(product.id)}`} className="mt-3 flex w-full items-center justify-center rounded-xl bg-primary px-3 py-2.5 text-center text-sm font-medium text-white transition-all hover:bg-primary/90">Checkout</Link>
+                  </>) : (
+                    <p className="mt-auto pt-4 text-sm font-semibold text-accent">Coming soon</p>
+                  )}
                 </div>
               </div>
             ))}
           </div>
 
           {/* Payment info */}
+          {PAYMENTS_OPEN && (
           <div id="payment-methods" className="mt-12 rounded-2xl border border-border bg-card/50 p-6 text-center">
             <h3 className="font-serif text-lg font-bold text-foreground">Payment Methods</h3>
             <p className="mt-2 text-sm text-muted-foreground">
@@ -70,6 +76,7 @@ export default function ShopPage() {
               ))}
             </div>
           </div>
+          )}
         </section>
       </main>
       <Footer />

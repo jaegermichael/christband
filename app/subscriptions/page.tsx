@@ -3,6 +3,8 @@ import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
 import { Check, Star, Crown, Zap, Shield, Smartphone } from "lucide-react"
 import Link from "next/link"
+import { redirect } from "next/navigation"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 import { PLANS, formatUsd } from "@/lib/plans"
 
 const plans = [
@@ -81,6 +83,8 @@ const paymentMethods = [
 ]
 
 export default function SubscriptionsPage() {
+  if (!PAYMENTS_OPEN) redirect("/membership")
+
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar />

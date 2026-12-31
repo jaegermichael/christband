@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { trackEvent } from "@/lib/meta-pixel"
+import { PAYMENTS_OPEN } from "@/lib/launch"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
@@ -61,7 +62,7 @@ export default function MembershipPage() {
           artwork="/images/sections/welcome.webp"
           badge="Join Us"
           title="Membership Registration"
-          description="Become a part of the Christbrand family. Register as an individual, church, pastor, or business and connect with the Body of Christ in Zimbabwe."
+          description="Joining Christbrand is free. Register as an individual, church, pastor, or business and connect with the Body of Christ in Zimbabwe."
         />
 
         <section className="mx-auto max-w-3xl px-4 py-12">
@@ -177,9 +178,15 @@ export default function MembershipPage() {
                   Thank you, your registration has been received. Our team will review it and contact you by phone or email with next steps.
                 </p>
                 <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+                  {PAYMENTS_OPEN ? (
                   <a href="/subscriptions" className="rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-[#FFFDF7] transition-all hover:brightness-110">
                     Choose a Subscription
                   </a>
+                  ) : (
+                  <a href="/churches" className="rounded-xl bg-gradient-to-r from-[#551839] to-[#7A2A5E] px-6 py-3 text-sm font-semibold text-[#FFFDF7] transition-all hover:brightness-110">
+                    Explore Churches
+                  </a>
+                  )}
                   <a href="/" className="rounded-xl border border-[#E8E0D0] px-6 py-3 text-sm font-semibold text-[#551839] transition-all hover:bg-[#F5F0E8]">
                     Back to Home
                   </a>
