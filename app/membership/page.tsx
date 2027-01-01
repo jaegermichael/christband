@@ -4,6 +4,7 @@ import { useState } from "react"
 import Link from "next/link"
 import { trackEvent } from "@/lib/meta-pixel"
 import { PAYMENTS_OPEN } from "@/lib/launch"
+import { rememberMember } from "@/lib/member-name"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { PageHeader } from "@/components/page-header"
@@ -40,6 +41,7 @@ export default function MembershipPage() {
     }
 
     trackEvent("CompleteRegistration", { content_name: type || "Membership" })
+    rememberMember(name)
     setJoined(true)
   }
 

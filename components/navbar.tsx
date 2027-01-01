@@ -3,7 +3,8 @@
 import { useRef, useState } from "react"
 import Link from "next/link"
 import { BrandLogo } from "@/components/brand-logo"
-import { Menu, X, Cross, ChevronDown, MessageCircle } from "lucide-react"
+import { Menu, X, Cross, ChevronDown, MessageCircle, CircleUserRound } from "lucide-react"
+import { forgetMember, useMemberName } from "@/lib/member-name"
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -35,6 +36,9 @@ const navLinks = [
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
+
+  const [memberOpen, setMemberOpen] = useState(false)
+  const memberName = useMemberName()
 
   const mobileToggle = useRef<HTMLButtonElement>(null)
 
@@ -110,11 +114,30 @@ export function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+          {memberName ? (
+            <div className="relative min-w-0" onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setMemberOpen(false)
+            }} onKeyDown={(event) => {
+              if (event.key === "Escape") setMemberOpen(false)
+            }}>
+              <button type="button" onClick={() => setMemberOpen(!memberOpen)} aria-expanded={memberOpen} aria-label={`Signed up as ${memberName}`} className="flex max-w-full items-center gap-1.5 rounded-md bg-secondary px-2.5 py-2 text-sm font-bold text-secondary-foreground hover:bg-[#FFD27C]">
+                <CircleUserRound className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="max-w-[5.5rem] truncate sm:max-w-[10rem]">{memberName}</span>
+              </button>
+              {memberOpen && (
+                <div className="absolute right-0 top-full z-50 mt-2 w-56 rounded-lg border border-border bg-white p-3 text-primary shadow-2xl">
+                  <p className="break-words text-sm font-semibold">Welcome, {memberName}</p>
+                  <button type="button" onClick={() => { forgetMember(); setMemberOpen(false) }} className="mt-2 w-full rounded-md border border-border px-3 py-2 text-left text-sm hover:bg-muted">Not you? Sign out</button>
+                </div>
+              )}
+            </div>
+          ) : (
           <Link href="/membership" className="hidden rounded-md bg-secondary px-4 py-2 text-sm font-bold text-secondary-foreground shadow-[0_8px_24px_rgba(242,174,28,0.2)] hover:-translate-y-0.5 hover:bg-[#FFD27C] md:block">
             Join the community
           </Link>
-          <button ref={mobileToggle} type="button" onClick={() => mobileOpen ? closeMobile() : setMobileOpen(true)} className="rounded-md border border-border p-2 text-primary hover:border-accent hover:text-accent xl:hidden" aria-label="Toggle navigation menu" aria-expanded={mobileOpen} aria-controls={mobileOpen ? "mobile-menu" : undefined}>
+          )}
+          <button ref={mobileToggle} type="button" onClick={() => mobileOpen ? closeMobile() : setMobileOpen(true)} className="shrink-0 rounded-md border border-border p-2 text-primary hover:border-accent hover:text-accent xl:hidden" aria-label="Toggle navigation menu" aria-expanded={mobileOpen} aria-controls={mobileOpen ? "mobile-menu" : undefined}>
             {mobileOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
@@ -141,7 +164,7 @@ export function Navbar() {
               <Link key={link.href} href={link.href} onClick={closeMobile} className="block border-b border-white/10 py-3 text-sm font-semibold text-white hover:text-secondary">{link.label}</Link>
             ),
           )}
-          <Link href="/membership" onClick={closeMobile} className="mt-4 block rounded-md bg-secondary px-4 py-3 text-center text-sm font-bold text-secondary-foreground">Join the community</Link>
+          {!memberName && <Link href="/membership" onClick={closeMobile} className="mt-4 block rounded-md bg-secondary px-4 py-3 text-center text-sm font-bold text-secondary-foreground">Join the community</Link>}
         </div>
       )}
     </header>
