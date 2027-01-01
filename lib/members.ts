@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/db"
+import { normalizeZimPhone } from "@/lib/payments"
 import type { MemberApplication as PrismaMemberApplication, RecordStatus } from "@prisma/client"
 
 export type MemberStatus = "pending" | "approved" | "rejected"
@@ -38,7 +39,7 @@ function normalizeMember(member: PrismaMemberApplication): MemberApplication {
     id: member.id,
     firstName: member.firstName,
     lastName: member.lastName,
-    name: `${member.firstName} ${member.lastName}`,
+    name: `${member.firstName} ${member.lastName}`.trim(),
     email: member.email,
     phone: member.phone,
     memberType: member.memberType,
@@ -59,31 +60,41 @@ export async function listMembers() {
   return members.map(normalizeMember)
 }
 
-export async function createMemberApplication(input: {
-  firstName: string
-  lastName: string
-  email: string
-  phone: string
-  memberType: string
-  province: string
-  city: string
-  church?: string
-}) {
-  const member = await prisma.memberApplication.create({
+// Zimbabwean mobiles are stored as 07XXXXXXXX. Other numbers (landlines, members
+// abroad) are kept as digits. Returns null when the number is clearly incomplete.
+export function normalizeSignupPhone(input: string) {
+  const digits = input.replace(/\D/g, "").replace(/^00/, "").replace(/^2630/, "263")
+  const zim = normalizeZimPhone(digits)
+  if (zim) return zim
+  if (/^(07|2637)/.test(digits) || digits.length < 9 || digits.length > 15) return null
+  return /^\s*(\+|00)/.test(input) ? `+${digits}` : digits
+}
+
+// Launch sign-up: name and phone only. The other columns stay empty until the
+// team follows up. Submitting the same name and number twice keeps one record.
+export async function createQuickSignup(input: { name: string; phone: string; memberType: string }) {
+  const [firstName, ...rest] = input.name.trim().split(/\s+/)
+  const lastName = rest.join(" ")
+
+  const samePhone = await prisma.memberApplication.findMany({
+    where: { phone: input.phone },
+    select: { firstName: true, lastName: true },
+  })
+  const key = `${firstName} ${lastName}`.toLowerCase()
+  if (samePhone.some((m) => `${m.firstName} ${m.lastName}`.toLowerCase() === key)) return
+
+  await prisma.memberApplication.create({
     data: {
-      firstName: input.firstName,
-      lastName: input.lastName,
-      email: input.email,
+      firstName,
+      lastName,
       phone: input.phone,
       memberType: input.memberType,
-      province: input.province,
-      city: input.city,
-      church: input.church,
+      email: "",
+      province: "",
+      city: "",
       status: statusMap.pending,
     },
   })
-
-  return normalizeMember(member)
 }
 
 export async function updateMemberStatus(id: string, status: MemberStatus) {

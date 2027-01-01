@@ -1,36 +1,41 @@
 import { NextResponse } from "next/server"
 import { z } from "zod"
-import { createMemberApplication } from "@/lib/members"
+import { createQuickSignup, normalizeSignupPhone } from "@/lib/members"
 
-const membershipSchema = z.object({
-  firstName: z.string().trim().min(1),
-  lastName: z.string().trim().min(1),
-  email: z.string().trim().email(),
-  phone: z.string().trim().min(7),
-  memberType: z.string().trim().min(1),
-  province: z.string().trim().min(1),
-  city: z.string().trim().min(1),
-  church: z.string().trim().optional(),
+const signupSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  phone: z.string().trim().max(30),
+  type: z.string().max(30).optional(),
 })
 
-export async function POST(request: Request) {
-  const body = await request.json().catch(() => null)
-  const result = membershipSchema.safeParse(body)
+const memberTypes: Record<string, string> = {
+  pastor: "Pastor / Church Leader",
+  church: "Church / Congregation",
+  advert: "Christian Business Owner",
+}
 
+export async function POST(request: Request) {
+  const result = signupSchema.safeParse(await request.json().catch(() => null))
   if (!result.success) {
-    return NextResponse.json({ error: "Please complete all required fields with valid information." }, { status: 400 })
+    return NextResponse.json({ error: "Please enter your name and phone number." }, { status: 400 })
   }
 
-  const member = await createMemberApplication({
-    firstName: result.data.firstName,
-    lastName: result.data.lastName,
-    email: result.data.email,
-    phone: result.data.phone,
-    memberType: result.data.memberType,
-    province: result.data.province,
-    city: result.data.city,
-    church: result.data.church || undefined,
-  })
+  const phone = normalizeSignupPhone(result.data.phone)
+  if (!phone) {
+    return NextResponse.json({ error: "Please check your phone number, e.g. 077 123 4567." }, { status: 400 })
+  }
 
-  return NextResponse.json({ member }, { status: 201 })
+  try {
+    await createQuickSignup({
+      name: result.data.name,
+      phone,
+      memberType: memberTypes[result.data.type ?? ""] ?? "Member",
+    })
+  } catch (error) {
+    console.error("Sign-up could not be saved:", error instanceof Error ? error.message : error)
+    return NextResponse.json({ error: "We could not save your details. Please try again." }, { status: 500 })
+  }
+
+  // Never echo stored details back to the browser.
+  return NextResponse.json({ ok: true }, { status: 201 })
 }

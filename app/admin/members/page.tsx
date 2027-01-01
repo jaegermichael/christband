@@ -68,7 +68,8 @@ export default function AdminMembersPage() {
     const matchesSearch =
       m.name.toLowerCase().includes(search.toLowerCase()) ||
       m.email.toLowerCase().includes(search.toLowerCase()) ||
-      m.city.toLowerCase().includes(search.toLowerCase())
+      m.city.toLowerCase().includes(search.toLowerCase()) ||
+      m.phone.includes(search.trim())
     const matchesFilter = filter === "all" || m.status === filter
     return matchesSearch && matchesFilter
   })
